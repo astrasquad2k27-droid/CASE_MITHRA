@@ -1,0 +1,33 @@
+{% import "_ui.html" as ui %}
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Case Mithra{% endblock %}</title>
+  <script src="{{ url_for('static', filename='theme.js') }}"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{{ 'inside' if user else 'outside' }}">
+{% if user %}
+  <a class="skip" href="#main">Skip to content</a>
+  <aside>
+    <a class="brand" href="{{ url_for('complaint') }}"><span class="mark">CM</span><b>Case Mithra</b></a>
+    <nav aria-label="Main">
+      {% for page, name in [("overview_page", "Overview"), ("complaint", "New complaint"), ("matches", "Matches"), ("groups", "Groups"), ("links", "Link graph"), ("steps", "Next steps"), ("records", "Records")] + ([("activity", "Activity log")] if role == "supervisor" else []) %}
+      <a href="{{ url_for(page) }}" {% if request.endpoint == page %}aria-current="page"{% endif %}>{{ ui.icon(page) }}<span>{{ name }}</span></a>
+      {% endfor %}
+    </nav>
+    <div class="me">
+      <p class="who"><i aria-hidden="true">{{ user[0] | upper }}</i><span><b>{{ user }}</b><br>{{ role | capitalize }}</span></p>
+      <button type="button" class="quiet keep" data-menu-switch aria-pressed="false">{{ ui.icon("pin", 18) }}<span>Keep open</span></button>
+      <button type="button" class="quiet" data-theme-switch>{{ ui.icon("sun", 18) }}<span>Light mode</span></button>
+      <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="token" value="{{ token }}"><button class="quiet">{{ ui.icon("out", 18) }}<span>Log out</span></button></form>
+    </div>
+  </aside>
+{% endif %}
+  <main id="main">{% block content %}{% endblock %}
+    <footer>A match is a lead, not proof. All cases here are made up.</footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

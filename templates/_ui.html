@@ -1,0 +1,29 @@
+{# Small building blocks shared by every page #}
+{% macro icon(name, size=20) %}
+{% set paths = {
+ "overview_page": "M4 4h7v9H4zM14 4h6v5h-6zM14 12h6v8h-6zM4 16h7v4H4z", "complaint": "M4 5h16v11H10l-5 4v-4H4z", "matches": "M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13M15.5 15.5L21 21",
+ "groups": "M7 5a3 3 0 1 0 .1 0M17 5a3 3 0 1 0 .1 0M12 14a3 3 0 1 0 .1 0", "links": "M5 5l7 7l7-7M12 12v8",
+ "steps": "M4 6l2 2l3-4M12 6h8M4 15l2 2l3-4M12 15h8", "records": "M3 6h7l2 2h9v11H3z", "activity": "M12 3a9 9 0 1 0 .1 0M12 7v6l4 2",
+ "pin": "M4 5h16v14H4zM9.5 5v14", "sun": "M12 8a4 4 0 1 0 .1 0M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19",
+ "out": "M10 4H5v16h5M14 8l4 4l-4 4M18 12H9", "download": "M12 4v11M7 11l5 5l5-5M5 20h14"} %}
+<svg viewBox="0 0 24 24" width="{{ size }}" height="{{ size }}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ paths[name] }}"/></svg>
+{% endmacro %}
+
+{% macro empty(name, title, text) %}
+<div class="empty">{{ icon(name, 40) }}<h2>{{ title }}</h2><p>{{ text }}</p>{{ caller() if caller else "" }}</div>
+{% endmacro %}
+
+{% macro lead(level, method="known") %}
+{% if level == "New method" and not method %}<div class="lead waiting"><small>Lead level</small><b>Need more details</b></div>
+{% elif level == "Not built yet" %}<div class="lead waiting"><small>Lead level</small><b>Waiting for the Matcher</b></div>
+{% else %}<div class="lead {{ level.split(' ')[0] | lower }}"><small>Lead level</small><b>{{ level }}</b></div>{% endif %}
+{% endmacro %}
+
+{% macro story(mo) %}
+{% if mo.story %}<div class="story"><h2>AI summary of the complaint</h2><p>{{ mo.story }}</p><small>Written by AI. Check it with the complaint.</small></div>{% endif %}
+{% endmacro %}
+
+{% macro start_first() %}
+{% call empty("complaint", "No complaint is open", "Enter a complaint first. Its results will appear here.") %}
+<a class="button" href="{{ url_for('complaint') }}">New complaint</a>{% endcall %}
+{% endmacro %}

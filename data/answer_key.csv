@@ -1,0 +1,201 @@
+record_id,hidden_group,major_head,minor_head,method,conveyance_used,character_assumed,special_feature,type_of_place,type_of_property,time_band
+DEMO-001,,Offence against property,Mobile phone theft,pickpocket,Not known,None,Not seen,hostel,Mobile phone,morning
+DEMO-002,,Offence against property,Luggage theft,unattended,Auto rickshaw,None,Left in an auto,train_station,Bag / luggage,evening
+DEMO-003,,Offence against property,Luggage theft,helper,Not known,Porter / helper,One person with face mask,train_station,Bag / luggage,morning
+DEMO-004,,Offence against property,Two-wheeler theft,key_left,Not known,None,Two persons with helmets,tea_shop,Motor cycle / scooter,afternoon
+DEMO-005,,Offence against property,Farm / site equipment theft,loaded_van,Goods van,None,Not seen,farm,Pump / wire / tool,night
+DEMO-006,,Offence against property,Temple theft,crowd,Not known,None,Person with red cap,temple,Temple articles,night
+DEMO-007,,Offence against property,Chain snatching,bike_pull,Motor cycle,None,Person with red cap,temple,Neck chain,evening
+DEMO-008,,Offence against property,House theft,open_window,Not known,None,Two persons with helmets,apartment,Jewellery / cash / electronics,night
+DEMO-009,G15,Offence against property,Farm / site equipment theft,loaded_van,Goods van,None,Not seen,farm,Pump / wire / tool,early_morning
+DEMO-010,,Offence against property,Chain snatching,bike_pull,Motor cycle,None,Person with red cap,bus_stand,Neck chain,evening
+DEMO-011,,Offence against property,House theft,open_window,Not known,None,Person with red cap,apartment,Jewellery / cash / electronics,evening
+DEMO-012,G15,Offence against property,Farm / site equipment theft,loaded_van,Goods van,None,Not seen,farm,Pump / wire / tool,early_morning
+DEMO-013,,Offence against property,Luggage theft,sleeping,Not known,None,One person with face mask,train_station,Bag / luggage,night
+DEMO-014,,Offence against property,House theft,back_door,Not known,None,Two persons with helmets,house,Jewellery / cash / electronics,morning
+DEMO-015,G15,Offence against property,Farm / site equipment theft,loaded_van,Goods van,None,Not seen,farm,Pump / wire / tool,early_morning
+DEMO-016,,Offence against property,Farm / site equipment theft,store_lock,Auto rickshaw,None,Left in an auto,construction_site,Pump / wire / tool,night
+DEMO-017,,Offence against property,House theft,back_door,Auto rickshaw,None,Left in an auto,house,Jewellery / cash / electronics,early_morning
+DEMO-018,,Offence against property,Two-wheeler theft,lock_broken,Not known,None,Two persons with helmets,beach_road,Motor cycle / scooter,evening
+DEMO-019,,Offence against property,Other motor vehicle theft,rented,Not known,Hirer,Two persons with helmets,market,Car / auto / goods van,night
+DEMO-020,G15,Offence against property,Farm / site equipment theft,loaded_van,Goods van,None,Not seen,farm,Pump / wire / tool,early_morning
+DEMO-021,,Offence against property,Mobile phone theft,pickpocket,Not known,None,One person with face mask,hospital,Mobile phone,evening
+DEMO-022,,Offence against property,Two-wheeler theft,lock_broken,Not known,None,Not seen,tea_shop,Motor cycle / scooter,morning
+DEMO-023,,Offence against property,Farm / site equipment theft,loaded_van,Goods van,None,One person with face mask,farm,Pump / wire / tool,afternoon
+DEMO-024,,Offence against property,House theft,no_forced_entry,Not known,None,One person with face mask,house,Jewellery / cash / electronics,night
+DEMO-025,,Offence against property,Luggage theft,unattended,Not known,None,One person with face mask,train_station,Bag / luggage,evening
+DEMO-026,G11,Offence against property,Chain snatching,bike_pull,Motor cycle,None,Two persons with helmets,street,Neck chain,morning
+DEMO-027,,Offence against property,House theft,no_forced_entry,Not known,None,One person with face mask,house,Jewellery / cash / electronics,early_morning
+DEMO-028,,Offence against property,Two-wheeler theft,lock_broken,Not known,None,Not seen,hostel,Motor cycle / scooter,early_morning
+DEMO-029,G11,Offence against property,Chain snatching,bike_pull,Motor cycle,None,Two persons with helmets,bus_stand,Neck chain,morning
+DEMO-030,,Offence against property,Luggage theft,unattended,Not known,None,Not seen,train_station,Bag / luggage,evening
+DEMO-031,G11,Offence against property,Chain snatching,bike_pull,Motor cycle,None,Two persons with helmets,street,Neck chain,morning
+DEMO-032,,Offence against property,Other motor vehicle theft,rented,Not known,Hirer,Not seen,street,Car / auto / goods van,night
+DEMO-033,,Offence against property,Mobile phone theft,borrowed_call,Not known,Person in need of a call,Not seen,bus_stand,Mobile phone,night
+DEMO-034,,Offence against property,Chain snatching,asked_address,Not known,Person asking directions,One person with face mask,street,Neck chain,morning
+DEMO-035,G7,Offence against property,Mobile phone theft,charging,Not known,None,One person with face mask,hospital,Mobile phone,night
+DEMO-036,G11,Offence against property,Chain snatching,bike_pull,Motor cycle,None,Not seen,street,Neck chain,morning
+DEMO-037,,Offence against property,Two-wheeler theft,lock_broken,Not known,None,Person with red cap,beach_road,Motor cycle / scooter,night
+DEMO-038,,Offence against property,Two-wheeler theft,fake_buyer,Not known,Buyer,Person with red cap,hostel,Motor cycle / scooter,morning
+DEMO-039,G7,Offence against property,Mobile phone theft,charging,Not known,None,One person with face mask,hospital,Mobile phone,night
+DEMO-040,,Offence against property,Mobile phone theft,pickpocket,Not known,None,Not seen,hospital,Mobile phone,morning
+DEMO-041,G7,Offence against property,Mobile phone theft,charging,Not known,None,One person with face mask,hospital,Mobile phone,afternoon
+DEMO-042,,Offence against property,Other motor vehicle theft,rented,Auto rickshaw,Hirer,Left in an auto,apartment,Car / auto / goods van,night
+DEMO-043,G11,Offence against property,Chain snatching,bike_pull,Motor cycle,None,Two persons with helmets,beach_road,Neck chain,morning
+DEMO-044,,Offence against property,House theft,open_window,Auto rickshaw,None,Left in an auto,apartment,Jewellery / cash / electronics,afternoon
+DEMO-045,G7,Offence against property,Mobile phone theft,charging,Not known,None,One person with face mask,hospital,Mobile phone,early_morning
+DEMO-046,,Offence against property,House theft,open_window,Not known,None,One person with face mask,apartment,Jewellery / cash / electronics,evening
+DEMO-047,G6,Offence against property,Mobile phone theft,borrowed_call,Auto rickshaw,Person in need of a call,Left in an auto,bus_stand,Mobile phone,morning
+DEMO-048,,Offence against property,Other motor vehicle theft,no_key,Auto rickshaw,None,Left in an auto,street,Car / auto / goods van,afternoon
+DEMO-049,,Offence against property,Mobile phone theft,charging,Not known,None,One person with face mask,tea_shop,Mobile phone,evening
+DEMO-050,,Offence against property,Shop theft,distraction,Not known,Customer,One person with face mask,market,Shop property,early_morning
+DEMO-051,,Offence against property,Mobile phone theft,borrowed_call,Not known,Person in need of a call,Person with red cap,hospital,Mobile phone,night
+DEMO-052,,Offence against property,Two-wheeler theft,key_left,Not known,None,Person with red cap,hospital,Motor cycle / scooter,morning
+DEMO-053,G6,Offence against property,Mobile phone theft,borrowed_call,Auto rickshaw,Person in need of a call,Left in an auto,bus_stand,Mobile phone,morning
+DEMO-054,,Offence against property,Shop theft,distraction,Not known,Customer,Not seen,market,Shop property,night
+DEMO-055,,Offence against property,House theft,back_door,Auto rickshaw,None,Left in an auto,apartment,Jewellery / cash / electronics,afternoon
+DEMO-056,G11,Offence against property,Chain snatching,bike_pull,Motor cycle,None,Two persons with helmets,street,Neck chain,afternoon
+DEMO-057,,Offence against property,Shop theft,distraction,Auto rickshaw,Customer,Left in an auto,shop,Shop property,afternoon
+DEMO-058,,Offence against property,Chain snatching,bike_pull,Motor cycle,None,Two persons with helmets,market,Neck chain,night
+DEMO-059,G6,Offence against property,Mobile phone theft,borrowed_call,Not known,Person in need of a call,Not seen,bus_stand,Mobile phone,morning
+DEMO-060,G6,Offence against property,Mobile phone theft,borrowed_call,Not known,Person in need of a call,Not seen,bus_stand,Mobile phone,morning
+DEMO-061,,Offence against property,Shop theft,roof,Not known,None,Person with red cap,shop,Shop property,evening
+DEMO-062,,Offence against property,Shop theft,roof,Not known,None,One person with face mask,shop,Shop property,evening
+DEMO-063,,Offence against property,House theft,open_window,Not known,None,One person with face mask,apartment,Jewellery / cash / electronics,night
+DEMO-064,,Offence against property,House theft,no_forced_entry,Auto rickshaw,None,Left in an auto,house,Jewellery / cash / electronics,night
+DEMO-065,,Offence against property,House theft,no_forced_entry,Not known,None,Two persons with helmets,house,Jewellery / cash / electronics,night
+DEMO-066,,Offence against property,Chain snatching,asked_address,Not known,Person asking directions,Two persons with helmets,street,Neck chain,night
+DEMO-067,,Offence against property,Luggage theft,unattended,Auto rickshaw,None,Left in an auto,train_station,Bag / luggage,night
+DEMO-068,,Offence against property,Other motor vehicle theft,no_key,Not known,None,Two persons with helmets,market,Car / auto / goods van,night
+DEMO-069,,Offence against property,House theft,back_door,Not known,None,Two persons with helmets,apartment,Jewellery / cash / electronics,evening
+DEMO-070,,Offence against property,Shop theft,distraction,Not known,Customer,Two persons with helmets,shop,Shop property,afternoon
+DEMO-071,,Offence against property,Shop theft,roof,Not known,None,Not seen,market,Shop property,morning
+DEMO-072,,Offence against property,House theft,back_door,Not known,None,Two persons with helmets,house,Jewellery / cash / electronics,early_morning
+DEMO-073,,Offence against property,Mobile phone theft,bike_snatch,Motor cycle,None,Two persons with helmets,bus_stand,Mobile phone,early_morning
+DEMO-074,,Offence against property,Temple theft,gate_lock,Not known,None,Not seen,temple,Temple articles,night
+DEMO-075,G14,Offence against property,Luggage theft,helper,Not known,Porter / helper,Person with red cap,train_station,Bag / luggage,evening
+DEMO-076,G14,Offence against property,Luggage theft,helper,Not known,Porter / helper,Person with red cap,hospital,Bag / luggage,evening
+DEMO-077,,Offence against property,Two-wheeler theft,fake_buyer,Not known,Buyer,Two persons with helmets,beach_road,Motor cycle / scooter,morning
+DEMO-078,G3,Offence against property,Two-wheeler theft,fake_buyer,Not known,Buyer,One person with face mask,apartment,Motor cycle / scooter,evening
+DEMO-079,,Offence against property,Chain snatching,bike_pull,Motor cycle,None,Person with red cap,temple,Neck chain,night
+DEMO-080,,Offence against property,Temple theft,crowd,Auto rickshaw,None,Left in an auto,temple,Temple articles,afternoon
+DEMO-081,G6,Offence against property,Mobile phone theft,borrowed_call,Auto rickshaw,Person in need of a call,Left in an auto,bus_stand,Mobile phone,afternoon
+DEMO-082,G14,Offence against property,Luggage theft,helper,Not known,Porter / helper,Person with red cap,train_station,Bag / luggage,evening
+DEMO-083,G10,Offence against property,House theft,no_forced_entry,Not known,None,Person with red cap,apartment,Jewellery / cash / electronics,morning
+DEMO-084,,Offence against property,Two-wheeler theft,pushed_away,Two-wheeler,None,Person with red cap,hostel,Motor cycle / scooter,night
+DEMO-085,G3,Offence against property,Two-wheeler theft,fake_buyer,Not known,Buyer,One person with face mask,beach_road,Motor cycle / scooter,evening
+DEMO-086,G10,Offence against property,House theft,no_forced_entry,Not known,None,Person with red cap,apartment,Jewellery / cash / electronics,morning
+DEMO-087,,Offence against property,Shop theft,shutter,Not known,None,Person with red cap,shop,Shop property,morning
+DEMO-088,G14,Offence against property,Luggage theft,helper,Not known,Porter / helper,Not seen,train_station,Bag / luggage,evening
+DEMO-089,,Offence against property,Temple theft,gate_lock,Not known,None,Not seen,temple,Temple articles,night
+DEMO-090,G3,Offence against property,Two-wheeler theft,fake_buyer,Not known,Buyer,One person with face mask,beach_road,Motor cycle / scooter,evening
+DEMO-091,G3,Offence against property,Two-wheeler theft,fake_buyer,Not known,Buyer,One person with face mask,apartment,Motor cycle / scooter,evening
+DEMO-092,G9,Offence against property,House theft,front_lock_away,Not known,None,One person with face mask,house,Jewellery / cash / electronics,night
+DEMO-093,,Offence against property,Other motor vehicle theft,no_key,Not known,None,Two persons with helmets,market,Car / auto / goods van,morning
+DEMO-094,,Offence against property,Two-wheeler theft,pushed_away,Two-wheeler,None,Two persons with helmets,tea_shop,Motor cycle / scooter,morning
+DEMO-095,,Offence against property,Shop theft,shutter,Not known,None,Not seen,shop,Shop property,night
+DEMO-096,G10,Offence against property,House theft,no_forced_entry,Not known,None,Person with red cap,apartment,Jewellery / cash / electronics,evening
+DEMO-097,,Offence against property,Two-wheeler theft,fake_buyer,Not known,Buyer,Not seen,hospital,Motor cycle / scooter,afternoon
+DEMO-098,G10,Offence against property,House theft,no_forced_entry,Not known,None,Person with red cap,apartment,Jewellery / cash / electronics,morning
+DEMO-099,,Offence against property,Chain snatching,asked_address,Not known,Person asking directions,Two persons with helmets,street,Neck chain,evening
+DEMO-100,,Offence against property,House theft,open_window,Not known,None,Two persons with helmets,apartment,Jewellery / cash / electronics,night
+DEMO-101,G9,Offence against property,House theft,front_lock_away,Not known,None,One person with face mask,house,Jewellery / cash / electronics,night
+DEMO-102,,Offence against property,Farm / site equipment theft,loaded_van,Goods van,None,Person with red cap,farm,Pump / wire / tool,morning
+DEMO-103,G9,Offence against property,House theft,front_lock_away,Not known,None,One person with face mask,house,Jewellery / cash / electronics,night
+DEMO-104,,Offence against property,Chain snatching,asked_address,Not known,Person asking directions,Two persons with helmets,temple,Neck chain,afternoon
+DEMO-105,G1,Offence against property,Two-wheeler theft,lock_broken,Not known,None,Person with red cap,hospital,Motor cycle / scooter,afternoon
+DEMO-106,,Offence against property,Mobile phone theft,charging,Not known,None,One person with face mask,hostel,Mobile phone,night
+DEMO-107,G10,Offence against property,House theft,no_forced_entry,Not known,None,Person with red cap,apartment,Jewellery / cash / electronics,evening
+DEMO-108,G2,Offence against property,Two-wheeler theft,pushed_away,Two-wheeler,None,Two persons with helmets,hostel,Motor cycle / scooter,early_morning
+DEMO-109,,Offence against property,House theft,open_window,Not known,None,Not seen,house,Jewellery / cash / electronics,evening
+DEMO-110,G9,Offence against property,House theft,front_lock_away,Not known,None,Not seen,house,Jewellery / cash / electronics,night
+DEMO-111,G1,Offence against property,Two-wheeler theft,lock_broken,Not known,None,Person with red cap,hospital,Motor cycle / scooter,afternoon
+DEMO-112,G2,Offence against property,Two-wheeler theft,pushed_away,Two-wheeler,None,Not seen,hostel,Motor cycle / scooter,early_morning
+DEMO-113,G1,Offence against property,Two-wheeler theft,lock_broken,Not known,None,Not seen,hospital,Motor cycle / scooter,afternoon
+DEMO-114,,Offence against property,Shop theft,shutter,Auto rickshaw,None,Left in an auto,market,Shop property,evening
+DEMO-115,,Offence against property,Two-wheeler theft,lock_broken,Not known,None,Not seen,apartment,Motor cycle / scooter,evening
+DEMO-116,G2,Offence against property,Two-wheeler theft,pushed_away,Two-wheeler,None,Two persons with helmets,hostel,Motor cycle / scooter,morning
+DEMO-117,,Offence against property,House theft,front_lock_away,Not known,None,Two persons with helmets,house,Jewellery / cash / electronics,afternoon
+DEMO-118,G9,Offence against property,House theft,front_lock_away,Not known,None,One person with face mask,house,Jewellery / cash / electronics,night
+DEMO-119,,Offence against property,Mobile phone theft,charging,Not known,None,Two persons with helmets,beach_road,Mobile phone,morning
+DEMO-120,G2,Offence against property,Two-wheeler theft,pushed_away,Two-wheeler,None,Not seen,hostel,Motor cycle / scooter,early_morning
+DEMO-121,G9,Offence against property,House theft,front_lock_away,Not known,None,One person with face mask,apartment,Jewellery / cash / electronics,night
+DEMO-122,G1,Offence against property,Two-wheeler theft,lock_broken,Not known,None,Person with red cap,hospital,Motor cycle / scooter,afternoon
+DEMO-123,G12,Offence against property,Shop theft,shutter,Auto rickshaw,None,Left in an auto,shop,Shop property,early_morning
+DEMO-124,,Offence against property,Other motor vehicle theft,drink,Not known,Passenger,One person with face mask,street,Car / auto / goods van,evening
+DEMO-125,G8,Offence against property,House theft,fake_staff,Not known,Electricity staff,Two persons with helmets,house,Jewellery / cash / electronics,afternoon
+DEMO-126,G8,Offence against property,House theft,fake_staff,Not known,Electricity staff,Two persons with helmets,apartment,Jewellery / cash / electronics,afternoon
+DEMO-127,G12,Offence against property,Shop theft,shutter,Auto rickshaw,None,Left in an auto,shop,Shop property,early_morning
+DEMO-128,G8,Offence against property,House theft,fake_staff,Not known,Electricity staff,Not seen,house,Jewellery / cash / electronics,afternoon
+DEMO-129,G1,Offence against property,Two-wheeler theft,lock_broken,Not known,None,Not seen,hospital,Motor cycle / scooter,afternoon
+DEMO-130,G12,Offence against property,Shop theft,shutter,Not known,None,Not seen,shop,Shop property,early_morning
+DEMO-131,,Offence against property,Chain snatching,asked_address,Not known,Person asking directions,One person with face mask,temple,Neck chain,evening
+DEMO-132,,Offence against property,Two-wheeler theft,lock_broken,Not known,None,Not seen,hostel,Motor cycle / scooter,morning
+DEMO-133,,Offence against property,Two-wheeler theft,lock_broken,Not known,None,One person with face mask,bus_stand,Motor cycle / scooter,early_morning
+DEMO-134,G8,Offence against property,House theft,fake_staff,Not known,Electricity staff,Not seen,house,Jewellery / cash / electronics,afternoon
+DEMO-135,G2,Offence against property,Two-wheeler theft,pushed_away,Two-wheeler,None,Not seen,hostel,Motor cycle / scooter,early_morning
+DEMO-136,G13,Offence against property,Other motor vehicle theft,drink,Not known,Passenger,One person with face mask,market,Car / auto / goods van,night
+DEMO-137,G12,Offence against property,Shop theft,shutter,Auto rickshaw,None,Left in an auto,market,Shop property,early_morning
+DEMO-138,,Offence against property,Luggage theft,sleeping,Auto rickshaw,None,Left in an auto,bus_stand,Bag / luggage,night
+DEMO-139,,Offence against property,Luggage theft,sleeping,Not known,None,One person with face mask,bus_stand,Bag / luggage,afternoon
+DEMO-140,G13,Offence against property,Other motor vehicle theft,drink,Not known,Passenger,One person with face mask,market,Car / auto / goods van,night
+DEMO-141,,Offence against property,Shop theft,shutter,Not known,None,One person with face mask,market,Shop property,early_morning
+DEMO-142,G8,Offence against property,House theft,fake_staff,Not known,Electricity staff,Two persons with helmets,house,Jewellery / cash / electronics,afternoon
+DEMO-143,,Offence against property,House theft,back_door,Not known,None,Not seen,apartment,Jewellery / cash / electronics,evening
+DEMO-144,G5,Offence against property,Mobile phone theft,bike_snatch,Motor cycle,None,Two persons with helmets,beach_road,Mobile phone,evening
+DEMO-145,,Offence against property,House theft,front_lock_away,Not known,None,One person with face mask,house,Jewellery / cash / electronics,morning
+DEMO-146,,Offence against property,Chain snatching,asked_address,Auto rickshaw,Person asking directions,Left in an auto,market,Neck chain,early_morning
+DEMO-147,G1,Offence against property,Two-wheeler theft,lock_broken,Not known,None,Not seen,hospital,Motor cycle / scooter,afternoon
+DEMO-148,G4,Offence against property,Two-wheeler theft,key_left,Not known,None,Not seen,market,Motor cycle / scooter,morning
+DEMO-149,G12,Offence against property,Shop theft,shutter,Auto rickshaw,None,Left in an auto,shop,Shop property,afternoon
+DEMO-150,,Offence against property,Other motor vehicle theft,rented,Not known,Hirer,Not seen,street,Car / auto / goods van,afternoon
+DEMO-151,,Offence against property,House theft,open_window,Auto rickshaw,None,Left in an auto,apartment,Jewellery / cash / electronics,early_morning
+DEMO-152,,Offence against property,Shop theft,distraction,Not known,Customer,Not seen,market,Shop property,afternoon
+DEMO-153,G5,Offence against property,Mobile phone theft,bike_snatch,Motor cycle,None,Two persons with helmets,beach_road,Mobile phone,afternoon
+DEMO-154,,Offence against property,Mobile phone theft,bike_snatch,Motor cycle,None,Not seen,hostel,Mobile phone,night
+DEMO-155,,Offence against property,House theft,no_forced_entry,Not known,None,Two persons with helmets,house,Jewellery / cash / electronics,afternoon
+DEMO-156,G13,Offence against property,Other motor vehicle theft,drink,Not known,Passenger,One person with face mask,market,Car / auto / goods van,early_morning
+DEMO-157,G13,Offence against property,Other motor vehicle theft,drink,Not known,Passenger,One person with face mask,market,Car / auto / goods van,night
+DEMO-158,G4,Offence against property,Two-wheeler theft,key_left,Not known,None,Not seen,market,Motor cycle / scooter,evening
+DEMO-159,,Offence against property,House theft,front_lock_away,Auto rickshaw,None,Left in an auto,apartment,Jewellery / cash / electronics,early_morning
+DEMO-160,,Offence against property,House theft,open_window,Auto rickshaw,None,Left in an auto,house,Jewellery / cash / electronics,night
+DEMO-161,G5,Offence against property,Mobile phone theft,bike_snatch,Motor cycle,None,Not seen,beach_road,Mobile phone,evening
+DEMO-162,,Offence against property,Shop theft,distraction,Auto rickshaw,Customer,Left in an auto,shop,Shop property,afternoon
+DEMO-163,,Offence against property,House theft,fake_staff,Not known,Electricity staff,Two persons with helmets,house,Jewellery / cash / electronics,night
+DEMO-164,,Offence against property,Mobile phone theft,borrowed_call,Not known,Person in need of a call,One person with face mask,hospital,Mobile phone,morning
+DEMO-165,G5,Offence against property,Mobile phone theft,bike_snatch,Motor cycle,None,Not seen,beach_road,Mobile phone,evening
+DEMO-166,G5,Offence against property,Mobile phone theft,bike_snatch,Motor cycle,None,Two persons with helmets,beach_road,Mobile phone,evening
+DEMO-167,,Offence against property,Shop theft,shutter,Not known,None,One person with face mask,market,Shop property,afternoon
+DEMO-168,,Offence against property,Mobile phone theft,bike_snatch,Motor cycle,None,Person with red cap,market,Mobile phone,morning
+DEMO-169,G5,Offence against property,Mobile phone theft,bike_snatch,Motor cycle,None,Two persons with helmets,beach_road,Mobile phone,morning
+DEMO-170,G4,Offence against property,Two-wheeler theft,key_left,Not known,None,Not seen,market,Motor cycle / scooter,morning
+DEMO-171,G4,Offence against property,Two-wheeler theft,key_left,Not known,None,Not seen,market,Motor cycle / scooter,morning
+DEMO-172,,Offence against property,Mobile phone theft,bike_snatch,Motor cycle,None,Two persons with helmets,hostel,Mobile phone,morning
+DEMO-173,,Offence against property,Luggage theft,helper,Auto rickshaw,Porter / helper,Left in an auto,bus_stand,Bag / luggage,early_morning
+DEMO-174,,Offence against property,House theft,no_forced_entry,Not known,None,Not seen,apartment,Jewellery / cash / electronics,evening
+DEMO-175,,Offence against property,Other motor vehicle theft,rented,Auto rickshaw,Hirer,Left in an auto,apartment,Car / auto / goods van,afternoon
+DEMO-176,,Offence against property,Two-wheeler theft,fake_buyer,Not known,Buyer,Two persons with helmets,market,Motor cycle / scooter,afternoon
+DEMO-177,,Offence against property,Mobile phone theft,bike_snatch,Motor cycle,None,Two persons with helmets,market,Mobile phone,afternoon
+DEMO-178,,Offence against property,Chain snatching,bike_pull,Motor cycle,None,Left in an auto,bus_stand,Neck chain,afternoon
+DEMO-179,,Offence against property,Chain snatching,asked_address,Not known,Person asking directions,Person with red cap,bus_stand,Neck chain,night
+DEMO-180,,Offence against property,House theft,open_window,Not known,None,Two persons with helmets,house,Jewellery / cash / electronics,evening
+DEMO-181,,Offence against property,House theft,no_forced_entry,Not known,None,Not seen,apartment,Jewellery / cash / electronics,early_morning
+DEMO-182,,Offence against property,Farm / site equipment theft,loaded_van,Goods van,None,Left in an auto,farm,Pump / wire / tool,night
+DEMO-183,,Offence against property,Other motor vehicle theft,no_key,Auto rickshaw,None,Left in an auto,hospital,Car / auto / goods van,evening
+DEMO-184,,Offence against property,Two-wheeler theft,key_left,Not known,None,One person with face mask,bus_stand,Motor cycle / scooter,morning
+DEMO-185,,Offence against property,Mobile phone theft,charging,Not known,None,Two persons with helmets,hostel,Mobile phone,morning
+DEMO-186,,Offence against property,Mobile phone theft,borrowed_call,Not known,Person in need of a call,Two persons with helmets,hospital,Mobile phone,morning
+DEMO-187,,Offence against property,Luggage theft,sleeping,Not known,None,One person with face mask,train_station,Bag / luggage,morning
+DEMO-188,,Offence against property,House theft,open_window,Not known,None,One person with face mask,house,Jewellery / cash / electronics,evening
+DEMO-189,,Offence against property,Chain snatching,fake_police,Not known,Police officer,Two persons with helmets,beach_road,Neck chain,early_morning
+DEMO-190,,Offence against property,House theft,front_lock_away,Not known,None,Not seen,house,Jewellery / cash / electronics,morning
+DEMO-191,,Offence against property,Mobile phone theft,borrowed_call,Auto rickshaw,Person in need of a call,Left in an auto,beach_road,Mobile phone,afternoon
+DEMO-192,,Offence against property,Temple theft,crowd,Not known,None,Two persons with helmets,temple,Temple articles,early_morning
+DEMO-193,,Offence against property,House theft,back_door,Not known,None,Not seen,apartment,Jewellery / cash / electronics,early_morning
+DEMO-194,,Offence against property,House theft,no_forced_entry,Not known,None,Not seen,apartment,Jewellery / cash / electronics,evening
+DEMO-195,,Offence against property,House theft,no_forced_entry,Not known,None,Person with red cap,apartment,Jewellery / cash / electronics,evening
+DEMO-196,,Offence against property,Shop theft,distraction,Not known,Customer,Person with red cap,market,Shop property,afternoon
+DEMO-197,,Offence against property,House theft,back_door,Not known,None,Person with red cap,apartment,Jewellery / cash / electronics,afternoon
+DEMO-198,,Offence against property,Chain snatching,bike_pull,Motor cycle,None,Not seen,street,Neck chain,afternoon
+DEMO-199,,Offence against property,Farm / site equipment theft,store_lock,Auto rickshaw,None,Left in an auto,farm,Pump / wire / tool,night
+DEMO-200,,Offence against property,House theft,open_window,Not known,None,One person with face mask,house,Jewellery / cash / electronics,afternoon

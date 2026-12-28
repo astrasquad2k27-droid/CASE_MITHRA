@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% block title %}Log in, Case Mithra{% endblock %}{% block content %}
+<div class="gate">
+  <section class="board">
+    <p class="brand"><span class="mark">CM</span><b>Case Mithra</b></p>
+    <svg viewBox="0 0 640 380" role="img" aria-label="Example: three thefts in different areas are joined because the thief used the same trick. Other thefts stay separate.">
+      <g class="grid"><path d="M0 70H640M0 160H640M0 250H640M0 340H640M80 0V380M200 0V380M320 0V380M440 0V380M560 0V380"/></g>
+      <g class="loners"><circle cx="44" cy="300" r="7"/><circle cx="250" cy="44" r="7"/><circle cx="596" cy="206" r="7"/><circle cx="392" cy="350" r="7"/><circle cx="600" cy="40" r="7"/><circle cx="30" cy="60" r="7"/></g>
+      <g class="threads"><path pathLength="1" d="M150 120L330 200"/><path pathLength="1" d="M500 96L330 200"/><path pathLength="1" d="M196 308L330 200"/></g>
+      <g class="cases">
+        <g><circle cx="150" cy="120" r="12"/><text x="150" y="92">Gajuwaka</text></g>
+        <g><circle cx="500" cy="96" r="12"/><text x="500" y="68">Madhurawada</text></g>
+        <g><circle cx="196" cy="308" r="12"/><text x="196" y="346">Seethammadhara</text></g>
+      </g>
+      <g class="trick"><rect x="222" y="172" width="216" height="56" rx="12"/><text x="330" y="196">Same trick</text><text x="330" y="216" class="sub">Posed as meter staff</text></g>
+    </svg>
+    <div><h1>Three stations.<br>One method.</h1><p>Case Mithra compares a new complaint with older cases, finds the ones that look alike, and shows why.</p></div>
+  </section>
+  <section class="enter">
+    <button type="button" class="quiet" data-theme-switch>{{ ui.icon("sun", 18) }}<span>Light mode</span></button>
+    <form method="post"><input type="hidden" name="token" value="{{ token }}">
+      <h2>Log in</h2>
+      <p>Use the name and password made on this computer.</p>
+      {% if wrong %}<p class="alert" role="alert">Wrong name or password. Five wrong tries lock the account for 15 minutes.</p>{% endif %}
+      <label for="n">Name</label><input id="n" name="name" required autocomplete="username" autofocus>
+      <label for="p">Password</label>
+      <div class="secret"><input id="p" name="password" type="password" required autocomplete="current-password"><button type="button" data-show="p" aria-pressed="false">Show</button></div>
+      <button class="wide">Log in</button>
+    </form>
+    <p class="note">Works offline. Complaints are encrypted, and every login is recorded.</p>
+  </section>
+</div>
+{% endblock %}

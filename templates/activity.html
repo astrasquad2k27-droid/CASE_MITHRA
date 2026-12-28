@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Activity log, Case Mithra{% endblock %}{% block content %}
+<header><div><h1>Activity log</h1><p>Every login, saved case and report is written here.</p></div></header>
+{% if broken %}<p class="alert" role="alert">Warning: line {{ broken }} was changed, or a line before it was removed.</p>{% else %}<p class="good">The log is clean. Nobody has changed a line.</p>{% endif %}
+<div class="table"><table><thead><tr><th>Line</th><th>Time</th><th>Who</th><th>Action</th><th>Details</th></tr></thead><tbody>
+{% for number, at, who, action, target in lines %}<tr><td class="code">{{ number }}</td><td class="keep">{{ at | replace("T", " ") }}</td><td>{{ who }}</td><td>{{ action | capitalize }}</td><td>{{ target }}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

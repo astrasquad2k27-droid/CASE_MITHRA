@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Records, Case Mithra{% endblock %}{% block content %}
+<header><div><h1>Records</h1><p>Complaints are encrypted in the database. Cases are closed, never deleted. Click a case number to open it.</p></div></header>
+{% if not cases %}{{ ui.empty("records", "No saved cases", "Every complaint you enter is saved here.") }}{% else %}
+<div class="table"><table><thead><tr><th>Case</th><th>Date</th><th>By</th><th>Status</th><th>Complaint</th>{% if role == "supervisor" %}<th>Action</th>{% endif %}</tr></thead><tbody>
+{% for c in cases | reverse %}<tr><td class="code"><a href="{{ url_for('open_case', case_id=c.record_id) }}">{{ c.record_id }}</a></td><td class="keep">{{ c.date_from }}</td><td>{{ c.made_by }}</td><td><span class="status {{ c.status }}">{{ c.status | capitalize }}</span></td><td>{{ c.fir_contents }}</td>
+{% if role == "supervisor" %}<td>{% if c.status == "open" %}<form method="post"><input type="hidden" name="token" value="{{ token }}"><button class="small" name="case" value="{{ c.record_id }}">Close case</button></form>{% endif %}</td>{% endif %}</tr>{% endfor %}</tbody></table></div>{% endif %}
+{% endblock %}
