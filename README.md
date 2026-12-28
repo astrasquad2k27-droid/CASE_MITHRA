@@ -12,6 +12,10 @@ python app.py
 ```
 Open http://127.0.0.1:5000
 
+## Start on a server without a command line (Render)
+Set `SECRET_KEY`, `DATA_KEY`, `MO_DB`, `FIRST_USER` and `FIRST_PASSWORD` (10 characters or more) in the server's environment settings.
+The app adds `FIRST_USER` as a supervisor when it starts, but only while there are no users. Never write the password in a file here.
+
 ## Where things are
 | Menu | What it is for | Old pages that moved here |
 |---|---|---|

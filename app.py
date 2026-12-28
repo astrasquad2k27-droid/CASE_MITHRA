@@ -8,6 +8,7 @@ import json
 import os
 import re
 import secrets
+import sqlite3
 from collections import Counter
 from datetime import date, datetime, timedelta
 
@@ -30,6 +31,20 @@ app = Flask(__name__)
 app.config.update(SECRET_KEY=os.environ["SECRET_KEY"], PERMANENT_SESSION_LIFETIME=timedelta(minutes=30),
                   SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax", MAX_CONTENT_LENGTH=11_000_000)  # evidence files. Every other form is limited to 100 KB in guard()
 vault = Vault(DB, os.environ["DATA_KEY"], os.environ["SECRET_KEY"])
+
+
+def first_supervisor(box):
+    """A server without a command line cannot run manage.py adduser. FIRST_USER and FIRST_PASSWORD make one supervisor, only while there are no users."""
+    name, password = os.getenv("FIRST_USER", "").strip(), os.getenv("FIRST_PASSWORD", "")
+    if not name or not password or box.users(): return False
+    try: box.add_user(name, password, "supervisor")
+    except ValueError as e: print("FIRST_USER was not added:", e, flush=True)
+    except sqlite3.IntegrityError: pass  # another worker added it at the same moment
+    else: return True
+    return False
+
+
+first_supervisor(vault)
 
 
 def load_cases():
