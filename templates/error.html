@@ -1,3 +1,3 @@
 {% extends "base.html" %}{% block title %}{{ title }}, Case Mithra{% endblock %}{% block content %}
-{% call ui.empty("activity", title, text) %}<a class="button" href="{{ url_for('complaint') }}">Go to New complaint</a>{% endcall %}
+<section class="card">{% call ui.empty("alert", title, text) %}<a class="button" href="{{ url_for('home') }}">Go to the Command Centre</a>{% endcall %}</section>
 {% endblock %}

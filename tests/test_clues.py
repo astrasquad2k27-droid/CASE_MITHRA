@@ -45,5 +45,5 @@ def test_pattern_counts_are_true():
 
 def test_clues_are_on_the_page(officer):
     officer.post("/", data={"complaint": "Two men on a black pulsar pulled my gold chain from my neck in Gajuwaka", "token": officer.token()})
-    page = officer.get("/matches").text
+    page = officer.get("/result", follow_redirects=True).text + officer.get("/matches", follow_redirects=True).text
     assert "Clues to follow" in page and "What older cases show" in page

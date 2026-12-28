@@ -19,7 +19,7 @@ def test_numbers_are_found_in_many_styles():
 def test_a_number_is_never_linked_before_the_officer_says_whose(officer):
     send(officer, "My bike AP31AB1234 was stolen in Gajuwaka. My number is 9876543210")
     assert not case()["suspect_vehicle"] and not case()["suspect_phone"]
-    page = officer.get("/ask").text
+    page = officer.get("/ask", follow_redirects=True).text
     assert "AP31AB1234" in page and "9876543210" in page
     officer.post("/ask", data={"whose_0": "own", "whose_1": "own", "token": officer.token()})
     assert not case()["suspect_vehicle"] and not case()["suspect_phone"]
@@ -63,7 +63,7 @@ def test_a_part_gives_a_hint_but_never_a_link(officer):
     now = site.ON_SCREEN["asha"]
     assert now["case"]["partial_vehicle"] == "4455" and not now["case"]["suspect_vehicle"] and not now["linked"]
     assert [p["case"] for p in now["possible"]] == [first]
-    assert "Vehicle numbers that may match" in officer.get("/matches").text
+    assert "Vehicle numbers that may match" in officer.get("/matches", follow_redirects=True).text
     officer.get(f"/open/{now['saved_as']}")
     assert case()["partial_vehicle"] == "4455"
 

@@ -48,6 +48,10 @@ def main(words):
         print("Added", words[1])
     elif words[0] == "checklog":
         line = vault.broken_log_line()
+        bad = vault.changed_events()
+        lost = vault.changed_evidence()
+        print("The evidence files are unchanged." if not lost else f"WARNING: evidence files were changed: {lost}")
+        print("The case history is clean." if not bad else f"WARNING: history lines were changed or removed: {bad}")
         print("The log is clean." if line is None else f"WARNING: log line {line} was changed or a line before it was removed.")
     elif words[0] == "backup": print("Saved", vault.backup(os.path.join(HERE, "backups")))
     else: print(__doc__)

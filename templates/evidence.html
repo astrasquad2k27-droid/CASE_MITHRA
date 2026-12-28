@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% import "_evidence.html" as ev with context %}{% block title %}Evidence Management, Case Mithra{% endblock %}
+{% block content %}
+<header class="head"><div><h1>Evidence Management</h1><p>{{ total }} item{{ "" if total == 1 else "s" }} in all cases. Every upload, check and download is recorded.</p></div></header>
+<div class="grid wide-left"><section class="card">
+<form class="row" style="margin-bottom:16px"><select name="kind" aria-label="Type" data-send><option value="">Every type</option>{% for k in kinds_of %}<option{{ " selected" if k == ask.kind }}>{{ k }}</option>{% endfor %}</select><select name="status" aria-label="Status" data-send><option value="">Every status</option>{% for k in checked %}<option{{ " selected" if k == ask.status }}>{{ k }}</option>{% endfor %}</select><select name="case" aria-label="Case" data-send><option value="">Every case</option>{% for k in cases %}<option{{ " selected" if k == ask.case }}>{{ k }}</option>{% endfor %}</select><noscript><button>Show</button></noscript></form>
+{% if items %}<div class="items">{% for e in items %}{{ ev.line(e, true) }}{% endfor %}</div>{% else %}{{ ui.empty("evidence", "No evidence fits" if total else "No evidence yet", "Change the filters." if total else "Add the first item to a case.") }}{% endif %}</section>
+<section class="card"><h2>Add evidence</h2>{% if cases %}{{ ev.add(kinds_of, today, "", cases, "all") }}{% else %}<p>Register a complaint first. Evidence always belongs to a case.</p>{% endif %}</section></div>
+{% endblock %}

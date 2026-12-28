@@ -16,7 +16,7 @@ from parts import rules
 WORDS = """activa splendor pulsar scooter motorcycle bicycle vehicle handle steering ignition charging hospital hostel market
 apartment helmet temple railway station window kitchen shutter jewellery bangles necklace mangalsutra television mobile phone
 electricity police officer address directions morning afternoon evening night suitcase luggage handbag construction
-snatched pushed broken unattended customer""".split() + [w.lower() for a in rules.AREAS for w in a.split() if len(w) > 4]
+snatched pushed broken unattended customer office""".split() + [w.lower() for a in rules.AREAS for w in a.split() if len(w) > 4]
 SHORT = {"hndle": "handle", "morng": "morning", "mrng": "morning", "eveng": "evening", "nite": "night", "nyt": "night", "nyte": "night", "evng": "evening", "aftn": "afternoon", "mobl": "mobile",
          "mbl": "mobile", "fone": "phone", "phn": "phone", "bik": "bike", "byke": "bike", "hosptl": "hospital", "polce": "police",
          "chian": "chain", "bangels": "bangles", "bangls": "bangles", "chan": "chain", "chn": "chain", "gld": "gold", "hous": "house", "hse": "house", "frnt": "front", "bak": "back", "lok": "lock", "dor": "door", "brokn": "broken",
@@ -54,6 +54,9 @@ def fix_type(text, details):
     if details["theft_type"] == "Two-wheeler theft" and re.search(r"chain|mangalsutra|necklace", low) and re.search(SNATCHED, low):
         details.update(theft_type="Chain snatching", method=details["method"] if details["method"] in rules.BY_TYPE["Chain snatching"] else "")
         details = read_more(text, details)
+    if details["theft_type"] == "Mobile phone theft" and re.search(r"\b(entered|came (to|into)|from|in) (my|our) (mobile|cell|phone)s? (phone )?(shop|store)\b", low):
+        details.update(theft_type="Shop theft", method="")
+        details = read_more(text, details)
     if details["theft_type"] == "Chain snatching" and re.search(AT_HOME, low) and not re.search(SNATCHED, low):
         again = rules.extract(re.sub(r"gold chain|mangalsutra|chain", "jewel", low))
         details.update(theft_type=again["theft_type"], method=again["method"])
@@ -88,6 +91,10 @@ MORE_TYPES = [
     ("House theft", r"(house|home).{0,60}(gone|missing|stolen|broken)|jewel|\btv\b|(electricity|gas|meter).{0,60}(intiki|house|home)"),
     ("Two-wheeler theft", r"two.?wheeler|\bgaadi\b|\bbandi\b"),
     ("House theft", r"\b(inti|intlo|illu|thalupu)\b.{0,80}(pagal|poyi|teesuk|dongat)"),
+    ("Other motor vehicle theft", r"\b(my|our) (auto|cab|taxi|van|lorry)\b.{0,40}(gone|missing|stolen|not there)"),
+    ("Shop theft", r"\b(my|our) (\w+ )?(shop|store|showroom)\b.{0,200}\b(cash|money|goods|stock)\b"),
+    ("House theft", r"\b(bedroom|kitchen|almirah|cupboard)\b.{0,120}\b(took|take|taken|gone|missing|stolen)\b"),
+    ("House theft", r"\b(main|front|back) door\b.{0,120}\b(gold|silver|cash|money|jewel\w*)\b.{0,30}\b(gone|missing|stolen|taken)\b"),
 ]
 MORE_METHODS = {
     "lock_broken": r"lock.{0,30}(broke|broken|cut|damaged|forced)|(broke|cut|forced).{0,20}lock|(lock|thaalam|taalam).{0,20}(virig|pagal|pagil)",
@@ -119,6 +126,27 @@ MORE_METHODS = {
     "no_forced_entry": r"no (lock|door).{0,20}(broken|damage)|nothing (was )?broken",
     "open_window": r"window|kitiki",
 }
+# Other ways people say it. Used only when both lists above find nothing, so they cannot change an answer that was already found.
+AWAY = r"\b(wedding|marriage|function|native|village|holiday|trip|temple tour|relatives|out of town|oorelli\w*|oori\w*)\b"
+LAST_METHODS = {
+    "key_left": r"(leaving|left|kept) .{0,20}\b(running|engine on|started)\b|(did not|didn'?t|forgot to) (take|remove).{0,12}keys?|(key|thaalam|taalam|thalam).{0,20}marchi",
+    "pushed_away": r"push(ed|ing)?\b.{0,30}\b(leg|foot)\b|(another|other) (bike|scooter|vehicle).{0,40}push",
+    "fake_buyer": r"\b(sale|sell|selling|olx|online|buyer|second.?hand)\b.{0,160}\b(never|not|didn'?t|did not|has not)\b.{0,12}\b(come|came|return\w*|back)\b|\btest\b.{0,60}(raledu|teesuk\w+)|\bbuyer\b.{0,100}\b(rode|drove|went) (away|off)",
+    "bike_snatch": r"\b(bike|motorcycle|scooter|pillion|rider)\b.{0,80}\b(pluck\w*|grabb?\w*|took|snatch\w*|pull\w*)\b",
+    "charging": r"plug ?point|\bsocket\b|\bcharger\b",
+    "borrowed_call": r"\b(has|had|have|needs?|needed|wants?|wanted) to (ring|call|phone|contact|speak|talk)\b|\basked for my (phone|mobile)\b",
+    "fake_police": r"\bkhaki\b|crime branch|constable|(keep|remove|put) (your|the|my|her) (gold )?chain.{0,30}(cover|packet|paper|bag|safe)",
+    "asked_address": r"(wanted to know|show\w* me).{0,30}(where|address)",
+    "front_lock_away": rf"(?=.*{AWAY})(?=.*(lock|door|thalupu|taalam|thaalam).{{0,40}}(open|cut|broke|pagal|virig))",
+    "back_door": r"\b(kitchen|rear|back)\b.{0,12}\b(entrance|entry)\b|entrance at the back",
+    "open_window": r"\bgrill\b.{0,20}\b(bent|cut|removed|broken)\b",
+    "no_forced_entry": r"\bno (damage|sign|mark)s?\b.{0,25}\b(doors?|locks?)\b|\b(doors?|locks?) (are|were|is|was) (all )?(fine|ok|okay|intact|not broken)\b",
+    "distraction": r"\bone (talked|spoke|asked|was talking)\b.{0,60}\b(other|another)\b|\b(one|two|three|some) of them\b.{0,60}\b(ask\w*|show\w*|talk\w*|bargain\w*)\b",
+    "rented": r"\b(book|booked|rent|rented|hire|hired)\b.{0,120}(phone is off|switched off|(not|never|has not|did not).{0,12}(back|return))",
+    "drink": r"\b(juice|drink|tea|coffee|biscuits?|sweets?|food)\b.{0,80}(not remember|n'?t remember|uncons\w*|faint\w*|dizzy|giddy)",
+    "no_key": r"\b(both|all) (the |of the )?keys\b|\bkey is (at|with|in my)\b|\bhave the keys?\b|parked and locked",
+    "helper": r"\b(will|offered to|said he).{0,20}\b(put|carry|lift|load|keep|hold)\b.{0,10}\b(luggage|bag|suitcase)\b",
+}
 
 
 MORE_TIMES = [
@@ -127,7 +155,7 @@ MORE_TIMES = [
 ]
 # Said without a colour or brand. We keep the plain word and do not add "gold" ourselves.
 PLAIN_ITEMS = r"\b(bangles|necklace|earrings|ring|cash|laptop|silver|watch|bangaram)\b"
-BIKE = r"bike|motor ?cycle|scooter|two.?wheeler|rider|helmet|\bbandi\b|\bgaadi\b"
+BIKE = r"pulsar|splendor|activa|apache|scooty|bike|motor ?cycle|scooter|two.?wheeler|rider|helmet|\bbandi\b|\bgaadi\b"
 
 
 def read_more(text, details):
@@ -138,6 +166,8 @@ def read_more(text, details):
         details["theft_type"] = next((name for name, rx in MORE_TYPES if re.search(rx, low)), "")
     if details["theft_type"] and not details["method"]:
         details["method"] = next((m for m in rules.BY_TYPE[details["theft_type"]] if re.search(MORE_METHODS.get(m, r"(?!)"), low)), "")
+    if details["theft_type"] and not details["method"]:
+        details["method"] = next((m for m in rules.BY_TYPE[details["theft_type"]] if re.search(LAST_METHODS.get(m, r"(?!)"), low)), "")
     if details["method"] == "bike_pull" and not re.search(BIKE, low):
         details["method"] = ""  # the label says "bike riders", so a bike must be mentioned
     if not details["place"] and re.search(r"\b(inti|intiki|illu)\b", low):
@@ -148,6 +178,29 @@ def read_more(text, details):
         found = re.search(PLAIN_ITEMS, low)
         details["item"] = found[1].replace("bangaram", "gold") if found else ""
     return details
+
+
+# Missing is not the same as stolen. These words decide how sure the complaint is.
+TAKEN = (r"\b(stole|stolen|theft|thie(f|ves)|robb\w*|snatch\w*|grabb\w*|pluck\w*|pull\w*|tore|broke|broken|(lock|door|grill|gate|shutter)( \w+){0,2} cut|forced|ran (away|off)|escaped|fled"
+         r"|(some ?(one|body)|they|a (man|boy|lady|woman|person)|two (men|boys|persons|people)) (\w+ )?(took|removed|cut)|dongat\w*|teesuk\w*|teese\w*|pagal\w*|virig\w*)\b")
+DOUBT = r"\b(do not|don'?t|not|no idea) (know|sure|remember)? ?(if|whether|where|how|who)\b[^.;!?]*"
+UNSURE = {
+    "lost": r"\b(lost|dropped|fallen|slipped)\b|\bfell (?!asleep|sick|ill)",
+    "misplaced": r"\b(misplaced|kept it somewhere|forgot where|where i (kept|put|left)|cannot find|can'?t find|unable to find)\b",
+    "given": r"\b(my|our) (elder |younger )?(brother|sister|son|daughter|husband|wife|father|mother|cousin|friend|uncle|aunt|roommate|nephew|niece|relative)\b[^.;]{0,30}\b(took|borrowed|has taken|has borrowed|gave|given)\b(?! (me |him |her |them )?(some |a |an )?(tea|coffee|juice|drink|water|food|biscuits?|sweets?|prasad\w*))",
+    "record": r"\b(stock|inventory|register|records?|ledger|accounts?) (list|book|count|sheet|may be|is wrong)\b|\bnot in (the |our )?(stock|register|list)\b",
+}
+
+
+def how_sure(text, details):
+    """Is a theft established? Returns (doubt, reasons). doubt is "" when the words or the method show that someone took it,
+    "unsure" when the person gives another possible reason, and "missing" when the property is only said to be missing."""
+    low = " ".join(text.lower().split())
+    reasons = [name for name, rx in UNSURE.items() if re.search(rx, low)]
+    if re.search(TAKEN, re.sub(DOUBT, " ", low)): return "", []
+    if reasons: return "unsure", reasons
+    if details.get("theft_type") and not details.get("method") and re.search(r"\b(missing|gone|not there|cannot be found|poyindi|ledu)\b", low): return "missing", []
+    return "", []
 
 
 def real_date(text):
@@ -177,6 +230,7 @@ PLACE_SAID = {"hostel": "at a hostel", "hospital": "at a hospital", "train_stati
               "market": "in a market", "apartment": "in an apartment", "shop": "at a shop", "house": "at a house", "street": "on a street"}
 TIME_SAID = {"early_morning": "early in the morning", "morning": "in the morning", "afternoon": "in the afternoon", "evening": "in the evening", "night": "at night"}
 METHOD_SAID = {
+    "on_foot": "A person on foot pulled it and ran",
     "lock_broken": "The handle lock was broken", "key_left": "The key was left in the vehicle", "pushed_away": "It was pushed away using another vehicle",
     "fake_buyer": "The person posed as a buyer and took a test ride", "bike_snatch": "It was snatched from a moving bike", "pickpocket": "It was picked from a pocket or bag",
     "charging": "It was taken while charging", "borrowed_call": "The person borrowed the phone for a call and left with it", "back_door": "They entered through the back door",
@@ -198,9 +252,9 @@ def clock(text):
 
 def summarise(d):
     """What happened, in short sentences: "A two-wheeler was stolen at a hospital in Gajuwaka, in the morning. The handle lock was broken." """
-    if not any(d.get(f) for f in [*rules.FIELDS, "area"]):
+    if not d.get("doubt") and not any(d.get(f) for f in [*rules.FIELDS, "area"]):
         return "The details are not clear yet."
-    line = HAPPENED.get(d["theft_type"], "Something happened")
+    line = "Property is missing" if d.get("doubt") else HAPPENED.get(d["theft_type"], "Something happened")
     if d["place"] and not (d["place"] in ("house", "shop", "temple") and "theft" in line and d["place"] in line):
         line += " " + PLACE_SAID[d["place"]]
     if d["area"]: line += " in " + d["area"]
@@ -208,8 +262,8 @@ def summarise(d):
     if exact and rules._time(exact.lower()) == d["time_band"]: line += ", at about " + exact
     elif d["time_band"]: line += ", " + TIME_SAID[d["time_band"]]
     if d.get("date"): line += ", on " + nice_date(d["date"])
-    unclear = not d["theft_type"] and "It is not clear yet if this is a theft"
-    parts = [line, unclear, METHOD_SAID.get(d["method"]), d["item"] and "Property taken: " + d["item"], SEEN_SAID.get(d["seen"])]
+    unclear = (d.get("doubt") or not d["theft_type"]) and "It is not clear yet if this is a theft"
+    parts = [line, unclear, METHOD_SAID.get(d["method"]), d["item"] and ("Missing: " if d.get("doubt") else "Property taken: ") + d["item"], SEEN_SAID.get(d["seen"])]
     return ". ".join(p for p in parts if p) + "."
 
 
@@ -283,5 +337,5 @@ def organise(d):
     """Arrange the details in the order an officer asks: [(question, answer)]. A blank answer means "ask this"."""
     say = lambda f: rules.pretty(d[f]) if d.get(f) else ""
     where = ", ".join(x for x in (say("place"), d.get("area", "")) if x)
-    return [["What happened", say("theft_type")], ["What was taken", say("item")], ["How", say("method")],
+    return [["What happened", "Property missing, theft not established" if d.get("doubt") else say("theft_type")], ["What is missing" if d.get("doubt") else "What was taken", say("item")], ["How", say("method")],
             ["Where", where], ["When", ", ".join(x for x in (say("time_band"), nice_date(d.get("date"))) if x)], ["Who was seen", say("seen")]]

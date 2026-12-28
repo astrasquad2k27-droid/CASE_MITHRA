@@ -1,0 +1,33 @@
+complaint,theft_type,method
+"I parked my Honda Shine outside the bank at 11 am. When I returned the steering lock had been snapped and the bike was not there.",Two-wheeler theft,lock_broken
+"My brother went inside the medical shop leaving the scooter running. A boy sat on it and drove off.",Two-wheeler theft,key_left
+"Two boys had no petrol sound at all, they sat on my bike and another bike behind was pushing it with his leg. CCTV shows it.",Two-wheeler theft,pushed_away
+"I put my Pulsar for sale online. One fellow came, wore my helmet, said he will check the pickup and never came back.",Two-wheeler theft,fake_buyer
+"I was talking on my mobile while standing at the signal, a bike came close and the man behind plucked it from my hand.",Mobile phone theft,bike_snatch
+"In the temple queue someone cut my shirt pocket and my phone is gone.",Mobile phone theft,pickpocket
+"I left my phone on the plug point at the railway waiting hall and went for a bath. It was not there after.",Mobile phone theft,charging
+"An old man said his wife is in hospital and he has to ring her. I gave my phone. He walked away while talking.",Mobile phone theft,borrowed_call
+"We were at my sister's wedding in Vijayawada. The neighbours rang us that the main door was open. The lock was cut and gold is gone.",House theft,front_lock_away
+"They came in through the kitchen entrance at the back while we were watching TV in the hall and took my necklace.",House theft,back_door
+"The bedroom grill was bent and a hand was put in to take the laptop from the table.",House theft,open_window
+"Two people with ID cards told us they came to inspect the gas connection. One went to the kitchen with me and the other went to the bedroom. My bangles are missing.",House theft,fake_staff
+"There is no damage to any door. My jewellery was in the almirah last week and today it is not there.",House theft,no_forced_entry
+"I was drawing rangoli outside my house at 6 am. Two on a motorcycle came and pulled my mangalsutra.",Chain snatching,bike_pull
+"A young man showed me a paper with an address on it. When I bent to read he snatched my chain.",Chain snatching,asked_address
+"Two men in khaki told me there are robbers in this road, keep your chain in this cover. Later I found only stones.",Chain snatching,fake_police
+"The shutter of my mobile shop was lifted with a jack at night and cash box is missing.",Shop theft,shutter
+"Three ladies came to my cloth shop. Two of them kept asking me to show sarees and the third put the cash in her bag.",Shop theft,distraction
+"They made a hole in the ceiling of my shop and took cigarette cartons.",Shop theft,roof
+"A customer booked my car for three days for Araku. His phone is off and the car has not come back.",Other motor vehicle theft,rented
+"A passenger bought me a juice on the way. I do not remember anything after that. My auto is gone.",Other motor vehicle theft,drink
+"My car was parked and locked in front of my house. In the morning it was not there. I have both the keys with me.",Other motor vehicle theft,no_key
+"I kept my bag on the seat and went to buy a ticket. When I came back the bag was missing.",Luggage theft,unattended
+"I fell asleep on the bus from Hyderabad. When I got up at the complex my suitcase was gone.",Luggage theft,sleeping
+"One man told me he will put my luggage in the coach. He went ahead with my suitcase and I could not find him.",Luggage theft,helper
+"During the festival somebody took the silver ornaments of the god when everyone was pushing for darshan.",Temple theft,crowd
+"The grill of the temple was cut in the night and the hundi was carried away.",Temple theft,gate_lock
+"Copper wire bundles were lifted from our site in a tempo at 3 am, the watchman heard the engine.",Farm / site equipment theft,loaded_van
+"Our godown lock was broken and the drilling machine is missing from the construction site.",Farm / site equipment theft,store_lock
+"Ma intlo thalupu pagalagotti bangaram teesukellaru, memu oorelli unnam.",House theft,front_lock_away
+"Naa phone ni bus lo jebu nunchi evaro teesesaru.",Mobile phone theft,pickpocket
+"Bike test chestanu ani cheppi teesukelli malli raledu, OLX lo pettanu.",Two-wheeler theft,fake_buyer

@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block title %}{{ case.record_id }}, Case Mithra{% endblock %}
+{% set shut = case.status == "closed" %}{% set boss = role == "supervisor" %}{% set mo = now.mo %}
+{% set at = [mo.area, pretty(mo.place) if mo.place] | select | join(", ") %}
+{% set on = [nice_date(mo.date) if mo.date, mo.clock or (pretty(mo.time_band) if mo.time_band)] | select | join(", ") %}
+{% macro open_tab(name) %}{{ url_for("case_file", case_id=case.record_id, tab=name) }}{% endmacro %}
+{% block content %}
+<header class="case-head">
+  <div><p class="id"><a href="{{ url_for('cases') }}">All Cases</a><span class="soft">/</span><span class="code">{{ case.record_id }}</span>{{ ui.status(case.status) }}</p><h1>{{ mo.theft_type or ("Missing property" if mo.doubt else "Kind of theft not clear yet") }}</h1></div>
+  <div class="do"><a class="button plain" href="{{ url_for('report', case_id=case.record_id) }}">{{ ui.icon("download", 18) }}Report</a>
+  {% if boss %}<details class="menu"><summary class="button plain">Manage case</summary><div>
+    {% if not shut %}<form method="post">{{ ui.hidden(tab, "assign") }}<label for="to">Assigned officer</label><select id="to" name="to">{% for u in users %}<option{{ " selected" if u.name == b.officer }}>{{ u.name }}</option>{% endfor %}</select><button class="small">Assign</button></form>
+    <form method="post">{{ ui.hidden("timeline", "close") }}<label for="cl">Reason for closing</label><input id="cl" name="text" maxlength="500" required placeholder="Example: no further leads"><button class="small danger">Close case</button><p class="fine">It can be reopened later with the same number and history.</p></form>
+    {% else %}<form method="post">{{ ui.hidden("timeline", "reopen") }}<label for="ro">Why should it be reopened?</label><input id="ro" name="text" maxlength="500" required placeholder="Example: a camera video was found"><button class="small">Reopen case</button></form>{% endif %}</div></details>{% endif %}</div>
+  <dl class="metas">
+    <div>{{ ui.icon("place", 18) }}<dt>Location</dt><dd>{{ at or "Not stated" }}</dd></div><div>{{ ui.icon("time", 18) }}<dt>Incident</dt><dd>{{ on or "Not stated" }}</dd></div>
+    <div>{{ ui.icon("person", 18) }}<dt>Officer</dt><dd>{{ b.officer }}</dd></div><div>{{ ui.icon("file", 18) }}<dt>Registered</dt><dd>{{ ui.when(case.made_at) }}</dd></div></dl>
+</header>
+{% if shut %}<div class="note warn" style="margin-top:18px">{{ ui.icon("lock") }}<div><p><b>This case is closed.</b> Its details are locked. You can still add new information and evidence.</p>
+{% if b.new_info %}<p>{{ b.new_info | length }} new {{ "update was" if b.new_info | length == 1 else "updates were" }} added after it was closed.</p>{% endif %}
+{% for j in later %}<p>A newer case may be connected: <a class="code" href="{{ url_for('case_file', case_id=j.case) }}">{{ j.case }}</a>. {{ j.proof }}. Not verified.</p>{% endfor %}
+<p>{{ "Use Manage case to reopen it." if boss else "A supervisor can reopen it." }}</p></div></div>{% endif %}
+{% if fresh %}<div class="note" style="margin-top:18px">{{ ui.icon("info") }}<div><p><b>Since you last looked:</b> {% for e in fresh[-3:] %}{{ e.text }} ({{ "automatic" if e.auto else e.who }}){{ "; " if not loop.last }}{% endfor %}.{% if fresh | length > 3 %} <a href="{{ open_tab('timeline') }}">{{ fresh | length - 3 }} more</a>{% endif %}</p></div></div>{% endif %}
+<nav class="tabs" aria-label="Parts of this case">{% for key, name, n, hot in [("overview", "Overview", none, false), ("questions", "Investigation Questions", b.waiting, true), ("evidence", "Evidence", items | length, false), ("similar", "Similar Cases", joined | length, b.undecided | length), ("timeline", "Investigation Timeline", none, false)] %}<a href="{{ open_tab(key) }}"{% if tab == key %} aria-current="page"{% endif %}>{{ name }}{% if n %}<span{% if hot and not shut %} class="hot"{% endif %}>{{ n }}</span>{% endif %}</a>{% endfor %}</nav>
+{% include "tab_" + tab + ".html" %}
+{% endblock %}

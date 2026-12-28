@@ -1,7 +1,0 @@
-{% extends "base.html" %}{% block title %}Next steps, Case Mithra{% endblock %}{% block content %}
-{% if not now %}{{ ui.start_first() }}{% else %}
-<header><div><h1>Next steps</h1><p><span class="code">{{ now.saved_as }}</span>: {{ now.mo.summary }}</p></div>{{ ui.lead(now.level, now.mo.method) }}</header>
-<ol class="steps">{% for s in now.steps %}<li>{{ s }}</li>{% endfor %}</ol>
-<a class="button" href="{{ url_for('report') }}">{{ ui.icon("download") }}Download report</a>
-{% endif %}
-{% endblock %}

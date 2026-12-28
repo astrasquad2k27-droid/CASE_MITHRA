@@ -33,5 +33,5 @@ def test_saved_case_can_be_opened_again(officer):
     name = site.ON_SCREEN["asha"]["saved_as"]
     site.ON_SCREEN.clear()  # as after a logout or a restart
     page = officer.get(f"/open/{name}", follow_redirects=True).text
-    assert name in page and "Similar cases" in page
+    assert name in page and "What is known" in page
     assert officer.get("/open/CASE-9999").status_code == 404

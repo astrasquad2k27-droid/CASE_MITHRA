@@ -1,9 +1,12 @@
 """MEMBER 3: GROUPER. Finds a series of similar cases with DBSCAN."""
+import numpy as np
 from sklearn.cluster import DBSCAN
+from sklearn.manifold import TSNE
 
 from parts import rules
 
 EPS = 15          # neighbours have a distance of 15 or less, so a score of 85 or more
+MAP = {}          # the last map, so the page opens quickly
 MIN_SAMPLES = 3   # a crowd needs 3 cases, counting the case itself
 
 
@@ -30,6 +33,21 @@ def find_groups(cases):
         return []
     model = DBSCAN(eps=EPS, min_samples=MIN_SAMPLES, metric="precomputed")
     return [int(label) for label in model.fit_predict(distance_table(cases))]
+
+
+def map_positions(cases):
+    """Return {case id: [x, y]} for the map, worked out from the same distances that DBSCAN uses (t-SNE).
+    Similar cases land close together. The space between far groups means little, so the map is a guide, not a ruler.
+    The answer is kept until a case changes, because it takes about a second."""
+    if len(cases) < 10:
+        return {c["record_id"]: [float(i), 0.0] for i, c in enumerate(cases)}
+    key = tuple((c["record_id"], position(c), *(c["mo"].get(f) for f in rules.FIELDS)) for c in cases)
+    if MAP.get("key") == key:
+        return MAP["places"]
+    table = np.array(distance_table(cases), float)
+    points = TSNE(metric="precomputed", init="random", random_state=0, perplexity=min(12, len(cases) // 4)).fit_transform(table)
+    MAP.update(key=key, places={c["record_id"]: [round(float(x), 1), round(float(y), 1)] for c, (x, y) in zip(cases, points)})
+    return MAP["places"]
 
 
 def group_reasons(cases):

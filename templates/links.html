@@ -1,7 +1,0 @@
-{% extends "base.html" %}{% block title %}Link graph, Case Mithra{% endblock %}{% block content %}
-<header><div><h1>Link graph</h1><p>Cases that share the same vehicle, phone or account number.</p></div></header>
-{% if not links %}{{ ui.empty("links", "No links yet", "Member 4 builds this in parts/linker.py. Linked cases will appear here when it is ready.") }}{% else %}
-<div id="graph" data-graph="{{ graph | tojson | forceescape }}"></div>{# Member 4: draw the graph inside this box #}
-<div class="table"><table><thead><tr><th>Case</th><th>Linked with</th><th>Shared detail</th><th>Number</th></tr></thead><tbody>
-{% for a, b, field, value in links %}<tr><td class="code">{{ a }}</td><td class="code">{{ b }}</td><td>{{ field | replace("suspect_", "") | capitalize }}</td><td class="code">{{ hide_number(value) }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
-{% endblock %}

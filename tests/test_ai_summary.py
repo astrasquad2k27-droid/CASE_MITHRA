@@ -23,7 +23,7 @@ def answer(summary):
 def test_summary_is_shown_and_not_saved_in_plain_text(officer, monkeypatch):
     monkeypatch.setattr(reader, "ask_ai", answer(GOOD))
     officer.post("/", data={"complaint": TEXT, "token": officer.token()})
-    assert GOOD in officer.get("/ask").text and "Written by AI" in officer.get("/matches").text
+    assert GOOD in officer.get("/result", follow_redirects=True).text and "Written by AI" in officer.get("/result", follow_redirects=True).text
     assert "complainant parked" not in open(reader.saved_file()).read()
     assert "complainant parked" not in open(site.vault.path, "rb").read().decode("latin-1")
 
@@ -32,14 +32,14 @@ def test_summary_stays_after_answers_but_goes_after_a_correction(officer, monkey
     monkeypatch.setattr(reader, "ask_ai", answer(GOOD))
     officer.post("/", data={"complaint": TEXT, "token": officer.token()})
     officer.post("/ask", data={"item": "grey Activa", "token": officer.token()})
-    assert "Written by AI" in officer.get("/matches").text
+    assert "Written by AI" in officer.get("/result", follow_redirects=True).text
     officer.post("/correct", data={"theft_type": "Shop theft", "token": officer.token()})
-    assert "Written by AI" not in officer.get("/matches").text
+    assert "Written by AI" not in officer.get("/result", follow_redirects=True).text
 
 
 def test_no_ai_means_no_ai_summary(officer):
     officer.post("/", data={"complaint": TEXT + " Please help.", "token": officer.token()})
-    assert "Written by AI" not in officer.get("/matches").text
+    assert "Written by AI" not in officer.get("/result", follow_redirects=True).text
 
 
 def test_scoring_does_not_ask_again(monkeypatch):

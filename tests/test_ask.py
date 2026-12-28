@@ -8,8 +8,8 @@ def send(officer, text):
 
 def test_short_complaint_asks_only_for_what_is_missing(officer):
     answer = send(officer, "my bike was stolen in Gajuwaka")
-    assert answer.location.endswith("/ask")
-    page = officer.get("/ask").text
+    assert "tab=questions" in answer.location
+    page = officer.get("/ask", follow_redirects=True).text
     assert "How did they do it?" in page and "What time of day?" in page
     assert "Which area?" not in page  # Gajuwaka was said
 
@@ -19,13 +19,14 @@ def test_answers_fill_the_blanks_and_keep_the_rest(officer):
     page = officer.post("/ask", data={"method": "lock_broken", "time_band": "night", "area": "Pendurthi", "token": officer.token()}, follow_redirects=True).text
     mo = site.ON_SCREEN["asha"]["mo"]
     assert (mo["method"], mo["time_band"], mo["area"]) == ("lock_broken", "night", "Gajuwaka")  # an answer never replaces what was said
-    assert "The handle lock was broken" in page and "Not known" in page
+    page = officer.get("/result", follow_redirects=True).text
+    assert "The handle lock was broken" in page and "What is missing" in page
 
 
 def test_everything_can_be_skipped(officer):
     send(officer, "something is missing")
     page = officer.post("/ask", data={"skip": "1", "token": officer.token()}, follow_redirects=True).text
-    assert "Similar cases" in page and "Ask the complainant" not in page
+    assert "Possible connections" in page
 
 
 def test_summary_reads_like_a_sentence():
@@ -44,8 +45,7 @@ def test_watch_list_follows_the_new_details(officer, monkeypatch):
     from parts import matcher
     send(officer, "my bike was stolen in Rushikonda")
     name = site.ON_SCREEN["asha"]["saved_as"]
-    page = officer.get("/matches").text
-    assert "Need more details" in page and "now on the watch list" not in page  # the method is not known yet
+    assert "The method is not known yet" in officer.get("/matches", follow_redirects=True).text
     assert not site.ON_SCREEN["asha"]["watched"]
     monkeypatch.setattr(site, "CASES", site.CASES[:1])  # one old phone theft, so this method is really new
     officer.post("/ask", data={"method": "pushed_away", "place": "beach_road", "time_band": "night", "token": officer.token()})
@@ -56,7 +56,7 @@ def test_watch_list_follows_the_new_details(officer, monkeypatch):
 
 def test_matches_with_nothing_in_common_are_not_shown(officer):
     send(officer, "something is missing")
-    assert "No similar case found" in officer.get("/matches").text
+    assert "No similar case found" in officer.get("/matches", follow_redirects=True).text
 
 
 def test_newest_case_comes_first_and_private_words_stay_out(tmp_path):

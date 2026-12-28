@@ -12,7 +12,7 @@ def save(page): return page.post("/", data={"complaint": TEXT, "token": page.tok
 def test_every_screen_opens(officer):
     assert "CASE-" in save(officer).text
     for address in ["/", "/matches", "/groups", "/links", "/steps", "/records"]:
-        assert officer.get(address).status_code == 200
+        assert officer.get(address, follow_redirects=True).status_code == 200
 
 
 def test_the_five_promises():

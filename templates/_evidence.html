@@ -1,0 +1,13 @@
+{# Evidence lines and the form to add one. Used in a case and on the Evidence page #}
+{% import "_ui.html" as ui with context %}
+{% macro line(e, with_case=false) %}<a class="item" href="{{ url_for('evidence_item', evidence_id=e.id) }}"><span class="thumb">{% if e.has_file and e.type.startswith("image/") %}<img src="{{ url_for('evidence_file', evidence_id=e.id, view=1) }}" alt="" loading="lazy">{% else %}{{ ui.kind_icon(e.kind) }}{% endif %}</span>
+<span><b>{{ e.name }}</b><small>{% if with_case %}{{ e.case }}. {% endif %}{{ e.kind }}. Added {{ ui.when(e.at) }} by {{ e.who }}{{ "" if e.has_file else ". No file" }}</small></span>{{ ui.checked(e.status) }}</a>{% endmacro %}
+{% macro add(kinds, today, case_id="", cases=(), back="") %}<form method="post" action="{{ url_for('add_evidence') }}" enctype="multipart/form-data" class="form-grid" data-busy="Saving..."><input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="back" value="{{ back }}">
+{% if case_id %}<input type="hidden" name="case_id" value="{{ case_id }}">{% else %}<div><label for="e-case">Case</label><select id="e-case" name="case_id" required>{% for c in cases %}<option>{{ c }}</option>{% endfor %}</select></div>{% endif %}
+<div{% if case_id %} class="all"{% endif %}><label for="e-name">Name</label><input id="e-name" name="name" maxlength="120" required placeholder="Example: video from the medical shop"></div>
+<div><label for="e-kind">Type</label><select id="e-kind" name="kind">{% for k in kinds %}<option>{{ k }}</option>{% endfor %}</select></div>
+<div><label for="e-day">Collected on <small>If known</small></label><input id="e-day" name="collected" type="date" max="{{ today }}"></div>
+<div class="all"><label for="e-source">Where did it come from?</label><input id="e-source" name="source" maxlength="200" required placeholder="Who gave it, or where it was found"></div>
+<div class="all"><label for="e-file">File <small>Photo, PDF, video, audio, Word or text, up to 10 MB. Leave it empty for a physical item.</small></label><input id="e-file" name="file" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf,.mp4,.mp3,.wav,.docx,.txt"></div>
+<div class="all"><label for="e-note">Note <small>Optional</small></label><textarea id="e-note" name="note" rows="2" maxlength="1000"></textarea></div>
+<div class="all"><button>{{ ui.icon("plus", 18) }}Add evidence</button></div></form>{% endmacro %}

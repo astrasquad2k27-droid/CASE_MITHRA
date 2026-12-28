@@ -1,9 +1,9 @@
 {% extends "base.html" %}{% block title %}Log in, Case Mithra{% endblock %}{% block content %}
 <div class="gate">
-  <section class="board">
-    <p class="brand"><span class="mark">CM</span><b>Case Mithra</b></p>
-    <svg viewBox="0 0 640 380" role="img" aria-label="Example: three thefts in different areas are joined because the thief used the same trick. Other thefts stay separate.">
-      <g class="grid"><path d="M0 70H640M0 160H640M0 250H640M0 340H640M80 0V380M200 0V380M320 0V380M440 0V380M560 0V380"/></g>
+  <section class="show">
+    <p class="brand">{{ ui.logo() }}<b>Case Mithra</b></p>
+    <svg class="art" viewBox="0 0 640 380" role="img" aria-label="Example: three thefts in different areas are joined because the thief used the same trick. Other thefts stay separate.">
+      <g class="lines"><path d="M0 70H640M0 160H640M0 250H640M0 340H640M80 0V380M200 0V380M320 0V380M440 0V380M560 0V380"/></g>
       <g class="loners"><circle cx="44" cy="300" r="7"/><circle cx="250" cy="44" r="7"/><circle cx="596" cy="206" r="7"/><circle cx="392" cy="350" r="7"/><circle cx="600" cy="40" r="7"/><circle cx="30" cy="60" r="7"/></g>
       <g class="threads"><path pathLength="1" d="M150 120L330 200"/><path pathLength="1" d="M500 96L330 200"/><path pathLength="1" d="M196 308L330 200"/></g>
       <g class="cases">
@@ -26,7 +26,7 @@
       <div class="secret"><input id="p" name="password" type="password" required autocomplete="current-password"><button type="button" data-show="p" aria-pressed="false">Show</button></div>
       <button class="wide">Log in</button>
     </form>
-    <p class="note">Works offline. Complaints are encrypted, and every login is recorded.</p>
+    <p class="under">Works offline. Complaints are encrypted, and every login is recorded.</p>
   </section>
 </div>
 {% endblock %}

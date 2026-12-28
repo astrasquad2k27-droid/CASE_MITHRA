@@ -1,0 +1,8 @@
+{% import "_evidence.html" as ev with context %}
+{% set video = b.todo | selectattr("key", "eq", "cctv") | first %}
+{% if video and not shut %}<div class="note{{ " warn" if b.fresh }}">{{ ui.icon("time") }}<div><p><b>{{ video.text }}.</b> {% if not b.fresh %}The incident was {{ b.age }} days ago, so the video may already be gone. Ask anyway.{% else %}{{ video.why }}{% if mo.date and b.age %} It is {{ b.age }} day{{ "" if b.age == 1 else "s" }} since the incident.{% endif %}{% endif %}</p><form method="post" class="row">{{ ui.hidden("evidence", "action") }}<input type="hidden" name="key" value="cctv"><input type="hidden" name="about" value="{{ video.text }}"><button class="small plain" name="state" value="Done">Video was asked for</button><button class="small quiet" name="state" value="Not needed">No camera there</button></form></div></div>{% endif %}
+<div class="grid wide-left">
+<section class="card"><h2>Evidence in this case</h2>{% if items %}{% for kind, group in items | groupby("kind") %}<h3 class="kind">{{ kind }} <small>{{ group | length }}</small></h3><div class="items">{% for e in group %}{{ ev.line(e) }}{% endfor %}</div>{% endfor %}
+{% else %}{{ ui.empty("evidence", "No evidence yet", "Add a file, or record a physical item without a file.") }}{% endif %}</section>
+<section class="card"><h2>Add evidence</h2><p>The file is encrypted. Its fingerprint goes to the timeline, so a later change is noticed.</p>{{ ev.add(kinds_of, "", case.record_id) }}</section>
+</div>

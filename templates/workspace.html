@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Investigation Workspace, Case Mithra{% endblock %}
+{% block content %}
+<header class="head"><div><h1>Investigation Workspace</h1><p>Active cases under their current stage. Open one to work on it.</p></div>
+{% if now %}<a class="button plain" href="{{ url_for('case_file', case_id=now.saved_as) }}">Continue with {{ now.saved_as }}</a>{% endif %}</header>
+<nav class="views" aria-label="Whose cases"><a href="{{ url_for('workspace') }}"{% if not who %} aria-current="true"{% endif %}>All active cases</a><a href="{{ url_for('workspace', who=user) }}"{% if who == user %} aria-current="true"{% endif %}>Assigned to me</a></nav>
+{% if not total %}<section class="card">{% call ui.empty("workspace", "No active case here", "Register a complaint, or reopen a closed case when new information arrives.") %}<a class="button" href="{{ url_for('complaint') }}">New complaint</a>{% endcall %}</section>
+{% else %}<div class="board-cols">{% for name, rows in columns %}<section class="col"><h2>{{ {"Complainant's details": "Ask for details", "Evidence": "Collect evidence", "Similar cases": "Review similar cases", "Supervisor review": "Review and close"}[name] }}<span>{{ rows | length }}</span></h2>
+{% for c, r, b in rows %}<a class="ticket" href="{{ url_for('case_file', case_id=c.record_id) }}"><span class="code">{{ c.record_id }}</span><b>{{ c.mo.theft_type or "Not clear yet" }}</b><small>{{ c.mo.area or "Area not given" }}, {{ b.officer }}{% if c.mo.date and b.age is not none %}, {{ b.age }} day{{ "" if b.age == 1 else "s" }} ago{% endif %}</small>{% if b.next %}<p>Next: {{ b.next.text }}</p>{% endif %}</a>{% else %}<p>No case at this stage.</p>{% endfor %}</section>{% endfor %}</div>{% endif %}
+{% endblock %}

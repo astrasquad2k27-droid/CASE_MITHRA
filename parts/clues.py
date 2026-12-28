@@ -6,7 +6,7 @@ It uses rules only. A clue is something to check, never proof."""
 import re
 from collections import Counter
 
-from parts import messy
+from parts import fir, messy
 from parts.rules import pretty
 
 NUMBER = r"(one|two|three|four|five|2|3|4|5|oka|iddaru|mugguru|naluguru)"
@@ -47,6 +47,9 @@ def find_clues(text):
     for name, look, hint in CLUES:
         for m in re.finditer(look, text, re.I):
             if re.search(NEGATIVE, text[:m.start()], re.I): continue  # "no camera" is not a camera clue
+            around = _words_around(text, *m.span())
+            if name == "Which way they went" and m[0].lower().startswith("toward") and re.search(r"\b(i|we|she|he) (was|were|started|had started) (\w+ ){0,2}(walking|going|returning|walk)\b", around, re.I): continue  # the complainant's own walk
+            if name == "Money sent" and m[0].lower() in ("bank", "atm") and not re.search(r"\b(account|transfer\w*|sent|debited|otp|paid|deposit\w*)\b", around, re.I): continue  # a visit to a bank
             found.append({"name": name, "words": _words_around(text, *m.span()), "hint": hint})
             break
     return found

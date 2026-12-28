@@ -1,25 +1,15 @@
 {% extends "base.html" %}{% block title %}New complaint, Case Mithra{% endblock %}{% block content %}
-<header><div><h1>New complaint</h1><p>Write it in the complainant's own words. Spelling mistakes are fine.</p></div></header>
-<div class="split">
-  <form method="post" class="panel" data-busy="Reading the complaint...">
-    <input type="hidden" name="token" value="{{ token }}">
-    <label for="c">What happened?</label>
-    <div class="counted"><textarea id="c" name="complaint" rows="9" maxlength="3000" required placeholder="English, or Telugu in English letters" aria-describedby="count"></textarea>
-      <span id="count" class="count" data-count="c"><i></i><b>0 / 3000</b></span></div>
-    <div class="pair">
-      <div><label for="d">Date of theft <small>If known</small></label><input id="d" name="date" type="date" max="{{ today }}"></div>
-      <div><label for="v">Thief's vehicle number <small>If seen</small></label><input id="v" name="vehicle" autocomplete="off"></div>
-    </div>
-    <button>Find similar cases</button>
-    <p class="fine ai">{% if ai == "groq" %}Online AI is on. Use made-up complaints only.{% elif ai == "ollama" %}AI is on, on this computer. Reading can take a minute.{% else %}AI is off. The app reads with its own rules.{% endif %}</p>
-  </form>
-  <section class="help">
-    <h2>Try a sample</h2>
+<header class="head"><div><h1>New complaint</h1><p>Write it in the complainant's own words. Spelling mistakes are fine.</p></div></header>
+<div class="grid wide-left">
+  <form method="post" action="{{ url_for('complaint') }}" class="card write" data-busy="Reading the complaint..."><input type="hidden" name="token" value="{{ token }}">
+    <div><label for="c">What happened?</label><div class="counted"><textarea id="c" name="complaint" rows="11" maxlength="3000" required placeholder="English, or Telugu in English letters" aria-describedby="count"></textarea><span id="count" class="count" data-count="c"><i></i><b>0 / 3000</b></span></div></div>
+    <div class="form-grid" style="margin:0"><div><label for="d">Date of theft <small>If known</small></label><input id="d" name="date" type="date" max="{{ today }}"></div><div><label for="v">Vehicle number the thief used <small>If seen</small></label><input id="v" name="vehicle" autocomplete="off"></div></div>
+    <button>Register and analyse</button>
+    <p class="fine">{% if ai == "groq" %}Online AI is on. Use made-up complaints only.{% elif ai == "ollama" %}AI is on, on this computer. Reading can take a minute.{% else %}AI is off. The app reads with its own rules.{% endif %}</p></form>
+  <div class="stack"><section class="card"><h2>What happens next</h2><ol class="steps"><li><i>1</i><b>The complaint gets its own case number</b></li><li><i>2</i><b>The app lists what is known and what is missing</b></li><li><i>3</i><b>You ask the questions that fit</b></li><li><i>4</i><b>You review possible similar cases</b></li></ol></section>
+  <section class="card"><h2>Try a sample</h2>
     <button type="button" class="sample" data-fill="Two men came to our house in Seethammadhara at 2 PM to check the meter. After they left, my gold bangles were missing. Both wore helmets."><b>House theft</b>Men who came to check the meter</button>
     <button type="button" class="sample" data-fill="sir my bike ws parkd near hospitel gajuwaka morng time, wen i came back hndle lock broken bike not there"><b>Messy bike theft</b>Many spelling mistakes</button>
-    <button type="button" class="sample" data-fill="Dwaraka Nagar lo, bus stand daggara, poddunna 9 AM ki naa Samsung Galaxy phone poyindi. Urgent call chesukovali ani phone adigi teesukoni paaripoyadu. Auto lo vellipoyadu."><b>Phone theft in Telugu</b>Written in English letters</button>
-    <h2>Ask the complainant</h2>
-    <ul class="ask"><li>What was taken?</li><li>Where and when?</li><li>How did they do it?</li><li>Who was seen?</li></ul>
-  </section>
+    <button type="button" class="sample" data-fill="Dwaraka Nagar lo, bus stand daggara, poddunna 9 AM ki naa Samsung Galaxy phone poyindi. Urgent call chesukovali ani phone adigi teesukoni paaripoyadu. Auto lo vellipoyadu."><b>Phone theft in Telugu</b>Written in English letters</button></section></div>
 </div>
 {% endblock %}

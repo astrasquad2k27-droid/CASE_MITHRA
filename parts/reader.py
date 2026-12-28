@@ -11,9 +11,9 @@ import hashlib
 import json
 import os
 import re
-import urllib.request
+import urllib.request  # noqa: F401  (tests replace it here)
 
-from parts import messy, rules
+from parts import ai, fir, messy, rules
 
 FIELDS = ["theft_type", "method", "place", "time_band", "seen", "item", "area"]
 ALLOWED = {
@@ -26,14 +26,19 @@ ALLOWED = {
     "area": list(rules.AREAS),
 }
 
+# People write numbers with spaces, dots, dashes or slashes, so GAP allows them between the parts.
+GAP = r"[ .\-/]{0,3}"
 # Long numbers come first, so a 15-digit IMEI is not mistaken for a phone number.
 PRIVATE = [
     ("[EMAIL OR UPI]", r"[\w.+-]+@[\w.-]+"),
-    ("[IMEI]", r"(?<!\d)\d{15}(?!\d)"),
+    ("[ID NUMBER]", r"(?<!\d)\d{4}(?:[ -]?\d{4}){3}(?!\d)"),  # 16-digit card
+    ("[IMEI]", r"(?<!\d)\d(?:[ -]?\d){14}(?!\d)"),
     ("[ID NUMBER]", r"(?<!\d)\d{4}[ -]?\d{4}[ -]?\d{4}(?!\d)"),
-    ("[PHONE]", r"(?<!\d)(?:\+?91[ -]?|0)?[6-9]\d{4}[ -]?\d{5}(?!\d)"),
-    ("[PHONE]", r"(?<!\d)(?:\+?91[ -]?|0)?[6-9]\d{2}[ -]\d{3}[ -]\d{4}(?!\d)"),
-    ("[VEHICLE]", r"\b[A-Za-z]{2}[ -]?\d{1,2}[ -]?[A-Za-z]{1,3}[ -]?\d{4}\b"),
+    ("[ID NUMBER]", r"\b[A-Z]{5}\d{4}[A-Z]\b"),  # PAN
+    ("[PHONE]", r"(?<!\d)(?:(?:\+|00)?91[ .-]?|0)?[6-9](?:[ .-]?\d){9}(?!\d)"),
+    ("[ID NUMBER]", r"(?<!\d)\d{9,18}(?!\d)"),  # bank account
+    ("[VEHICLE]", rf"\b[A-Za-z]{{2}}{GAP}\d{{1,2}}{GAP}(?![AaPp][Mm]\b)[A-Za-z]{{1,3}}{GAP}\d{{4}}\b"),  # "at 10 pm 2000" is not a vehicle
+    ("[VEHICLE]", rf"\b(?:{messy.STATES}){GAP}\d{{1,2}}{GAP}\d{{4}}\b"),  # old plates without letters
     ("[VEHICLE]", r"\b\d{2}[ -]?BH[ -]?\d{4}[ -]?[A-Za-z]{1,2}\b"),
 ]
 
@@ -65,25 +70,7 @@ def instructions():
 
 def ask_ai(text):
     """Return the AI's answer as a dictionary, or None if the AI is off or fails."""
-    mode = os.getenv("AI_MODE", "off").strip().lower()
-    chat = [{"role": "system", "content": instructions()}, {"role": "user", "content": text}]
-    try:
-        if mode == "ollama":  # offline, on this computer
-            body = {"model": os.getenv("OLLAMA_MODEL", "qwen3.5:4b"), "messages": chat, "stream": False,
-                    "format": "json", "think": False, "options": {"temperature": 0}}
-            request = urllib.request.Request("http://localhost:11434/api/chat", json.dumps(body).encode(),
-                                             {"Content-Type": "application/json"})
-            with urllib.request.urlopen(request, timeout=180) as answer:
-                return json.loads(json.load(answer)["message"]["content"])
-        if mode == "groq":  # online, made-up complaints only
-            from groq import Groq
-            answer = Groq(timeout=30).chat.completions.create(
-                model=os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"), messages=chat, temperature=0,
-                response_format={"type": "json_object"})
-            return json.loads(answer.choices[0].message.content)
-    except Exception as error:
-        print("AI not used, the rules will read this one:", type(error).__name__)
-    return None
+    return ai.ask([{"role": "system", "content": instructions()}, {"role": "user", "content": text}], "read complaint")
 
 
 def clean(answer):
@@ -144,17 +131,30 @@ def correct(answers):
     """The officer's own answers. They replace what the Reader found. Only allowed values are kept."""
     details = {f: "" for f in FIELDS} | clean({f: answers.get(f, "") for f in FIELDS})
     details["item"] = " ".join(answers.get("item", "").split())[:60]  # free text, because property can be anything
-    return finish({**details, "date": messy.real_date(answers.get("date", "")), "clock": answers.get("clock", "")})
+    kept = {} if details["theft_type"] and answers.get("doubt") == "unsure" or details["method"] else {f: answers[f] for f in ("doubt", "doubt_why") if answers.get(f)}
+    return finish({**details, "date": messy.real_date(answers.get("date", "")), "clock": answers.get("clock", ""), **kept})
 
 
 def extract(text, story=False):
     """Return all the FIELDS. A blank value means the complaint does not say it.
     story=True also asks the AI, if it is on, for a short summary of the complaint."""
+    event, text = fir.event(text), fir.story(text)  # without names, addresses and routine lines
     fixed = messy.drop_denied(messy.fix_spelling(text))
+    fixed = re.sub(r"\b(address|way|route) (of|to|for) (the |a |an )?\w+", r"\1", fixed, flags=re.I)  # a place they asked about is not where it happened
+    fixed = re.sub(r"\b(stolen|stole|taken|took|missing|gone) (from|in|inside) (my|our|the|his|her) (parked )?(car|auto|van|cab)\b", r"\1", fixed, flags=re.I)  # taken from a car, the car itself was not taken
     details = {f: rules.extract(fixed).get(f, "") for f in FIELDS}
     details = messy.better_place(fixed, details)
     details = messy.read_more(fixed, details)
     details = messy.fix_type(fixed, details)
     details.update(ask_once(hide_private(text), story))
-    details["clock"] = messy.clock(text)
+    if details["theft_type"] == "Chain snatching" and details["method"] in ("bike_pull", "") and re.search(messy.SNATCHED, fixed, re.I) and not re.search(messy.BIKE, fixed, re.I):  # no bike was mentioned, so do not say bike riders
+        details["method"] = "on_foot" if re.search(rules.METHODS["on_foot"], fixed, re.I) else ""
+    details["clock"] = event["clock"] or ("" if event["noticed"] else messy.clock(text))
+    if event["clock"]: details["time_band"] = rules._time(event["clock"].lower())
+    details["date"] = event["date"]
+    count = fir.profile({"fir_contents": text, "mo": details}).get("count", {}).get("value")
+    if (details["seen"], count) in (("Two persons with helmets", "1"), ("One person with face mask", "2"), ("One person with face mask", "3")): details["seen"] = ""  # the complaint gives another number
+    details["doubt"], details["doubt_why"] = messy.how_sure(fixed, details)
+    if details["doubt"] == "unsure":  # do not call it a theft, whoever read it. The officer decides.
+        details["theft_type"] = details["method"] = ""
     return finish(details)

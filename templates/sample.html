@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}{{ c.record_id }}, Case Mithra{% endblock %}
+{% block content %}
+<header class="case-head" style="margin-bottom:22px"><div><p class="id"><a href="{{ url_for('cases', source='samples') }}">Sample cases</a><span class="soft">/</span><span class="code">{{ c.record_id }}</span><span class="tag unknown">Sample</span></p><h1>{{ c.mo.theft_type or "Not clear" }}</h1></div>
+<dl class="metas"><div>{{ ui.icon("place", 18) }}<dt>Location</dt><dd>{{ c.place_of_occurrence }}</dd></div><div>{{ ui.icon("time", 18) }}<dt>Incident</dt><dd>{{ nice_date(c.date_from) }}, {{ c.time_from }}</dd></div><div>{{ ui.icon("person", 18) }}<dt>Station</dt><dd>{{ c.police_station }}</dd></div></dl></header>
+<div class="note">{{ ui.icon("info") }}<p>This made-up case is used only for comparison. It has no investigation of its own.</p></div>
+<div class="grid wide-left"><section class="card"><h2>Complaint</h2><p style="margin-top:8px;color:var(--text)">{{ c.fir_contents | public }}</p></section>
+<section class="card"><h2>Details found</h2><dl class="pairs">{% for r in sheet if r.value and r.group != "Complainant" %}<div><dt>{{ r.label }}</dt><dd>{{ r.value }}</dd></div>{% endfor %}</dl></section></div>
+{% endblock %}

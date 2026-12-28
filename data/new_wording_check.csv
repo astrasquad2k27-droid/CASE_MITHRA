@@ -1,0 +1,41 @@
+complaint,theft_type,method
+"Somebody cut the front lock of my Activa with a tool near the park and took it away.",Two-wheeler theft,lock_broken
+"I stopped to buy milk and did not take the keys out of my bike. Within a minute it was gone.",Two-wheeler theft,key_left
+"The camera shows one man steering my scooter while his friend on another vehicle pushed it with his foot.",Two-wheeler theft,pushed_away
+"A buyer came for my second hand Splendor, he wanted to see the mileage and rode away with it.",Two-wheeler theft,fake_buyer
+"Pillion rider hit my hand and took my iPhone when I was walking near RTC complex.",Mobile phone theft,bike_snatch
+"While getting down from the crowded train I felt someone near my purse, later the mobile was missing.",Mobile phone theft,pickpocket
+"My mobile was connected to the charger in the hostel common room and somebody removed it.",Mobile phone theft,charging
+"A lady was crying and asked for my phone to contact her son. She got into a car with it.",Mobile phone theft,borrowed_call
+"All of us were in our native place for Sankranti. When we opened the house the main lock was hanging broken and the silver is gone.",House theft,front_lock_away
+"The rear door latch was removed and somebody took the television while we slept upstairs.",House theft,back_door
+"Someone put a stick through the window and pulled my handbag with cash from the bed.",House theft,open_window
+"A man in uniform said he must read the electricity meter. After he left, the gold necklace was not in the room.",House theft,fake_staff
+"Gold bangles missing from the cupboard. All locks are fine and nothing is broken.",House theft,no_forced_entry
+"My mother was returning from the temple when a bike with two boys came from behind and tore the chain from her neck.",Chain snatching,bike_pull
+"He stopped me and wanted to know where the post office is, then he grabbed my gold chain and ran.",Chain snatching,asked_address
+"A man said he is from the crime branch and told my grandmother to remove her chain for safety. He gave back a packet with stones.",Chain snatching,fake_police
+"In the morning my shop shutter was bent from the bottom and new phones were missing.",Shop theft,shutter
+"One person was bargaining with me and his friend quietly emptied the cash box in my shop.",Shop theft,distraction
+"The tin sheets on top of my store were removed and cash box was taken.",Shop theft,roof
+"I gave my goods van on hire to one party for a day. Now he is not answering and the van is not back.",Other motor vehicle theft,rented
+"The man who hired my auto gave me biscuits, I became unconscious and woke up on the roadside without the auto.",Other motor vehicle theft,drink
+"Our car disappeared from the apartment parking. It was locked and the key is at home.",Other motor vehicle theft,no_key
+"I left my backpack beside the bench and went to the toilet at the bus stand. It was gone in five minutes.",Luggage theft,unattended
+"I was dozing at the railway station and someone took my laptop bag.",Luggage theft,sleeping
+"A boy offered to lift my suitcase to the platform and disappeared with it.",Luggage theft,helper
+"On Shivaratri there was a big rush and the brass lamp near the god is missing from the temple.",Temple theft,crowd
+"Somebody broke open the temple door and took the silver ornaments.",Temple theft,gate_lock
+"Four people loaded our water motor into a mini lorry at night.",Farm / site equipment theft,loaded_van
+"The room where we keep the copper wire was opened by breaking the lock.",Farm / site equipment theft,store_lock
+"Memu function ki vellam, tirigi vachesariki mundu thalupu taalam pagalagotti undi, bangaram ledu.",House theft,front_lock_away
+"Hospital lo phone charging ki petti padukunna, lechesariki ledu.",Mobile phone theft,charging
+"Naa Activa ki taalam marchipoya, shop nunchi vachesariki bandi ledu.",Two-wheeler theft,key_left
+"My scooter was stolen from the market yesterday.",Two-wheeler theft,
+"My phone is missing since evening.",Mobile phone theft,
+"My gold chain was snatched near the beach road.",Chain snatching,
+"Money and jewellery were stolen from our house on Monday.",House theft,
+"My neighbour parks his car in front of my gate every day and blocks it.",,
+"There is loud music from the shop at night, please take action.",,
+"My son has not come home since yesterday evening.",,
+"The street light near our house is broken and it is dark.",,

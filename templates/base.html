@@ -1,33 +1,47 @@
-{% import "_ui.html" as ui %}
+{% import "_ui.html" as ui with context %}
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Case Mithra{% endblock %}</title>
   <script src="{{ url_for('static', filename='theme.js') }}"></script>
+  <link rel="icon" href="{{ url_for('static', filename='icon.svg') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body class="{{ 'inside' if user else 'outside' }}">
 {% if user %}
   <a class="skip" href="#main">Skip to content</a>
-  <aside>
-    <a class="brand" href="{{ url_for('complaint') }}"><span class="mark">CM</span><b>Case Mithra</b></a>
+  {% set here = {"home": "home", "cases": "cases", "records": "cases", "workspace": "workspace", "case_file": "workspace", "intelligence": "intelligence", "groups": "intelligence", "links": "intelligence", "connections": "intelligence", "evidence_page": "evidence_page", "evidence_item": "evidence_page", "reports": "reports", "overview_page": "reports", "admin": "admin", "activity": "admin", "ai_page": "admin"}[request.endpoint] %}
+  <aside class="side">
+    <a class="brand" href="{{ url_for('home') }}">{{ ui.logo() }}<b>Case Mithra</b></a>
+    <a class="button start" href="{{ url_for('complaint') }}" title="New complaint">{{ ui.icon("plus", 18) }}<span>New complaint</span></a>
     <nav aria-label="Main">
-      {% for page, name in [("overview_page", "Overview"), ("complaint", "New complaint"), ("matches", "Matches"), ("groups", "Groups"), ("links", "Link graph"), ("steps", "Next steps"), ("records", "Records")] + ([("activity", "Activity log")] if role == "supervisor" else []) %}
-      <a href="{{ url_for(page) }}" {% if request.endpoint == page %}aria-current="page"{% endif %}>{{ ui.icon(page) }}<span>{{ name }}</span></a>
+      {% for page, icon, name in [("home", "home", "Command Centre"), ("cases", "cases", "All Cases"), ("workspace", "workspace", "Investigation Workspace"), ("intelligence", "intelligence", "Intelligence & Patterns"), ("evidence_page", "evidence", "Evidence Management"), ("reports", "reports", "Reports & Analytics")] %}
+      <a href="{{ url_for(page) }}" data-name="{{ name }}"{% if here == page %} aria-current="page"{% endif %}>{{ ui.icon(icon) }}<span>{{ name }}</span></a>
       {% endfor %}
     </nav>
-    <div class="me">
-      <p class="who"><i aria-hidden="true">{{ user[0] | upper }}</i><span><b>{{ user }}</b><br>{{ role | capitalize }}</span></p>
-      <button type="button" class="quiet keep" data-menu-switch aria-pressed="false">{{ ui.icon("pin", 18) }}<span>Keep open</span></button>
-      <button type="button" class="quiet" data-theme-switch>{{ ui.icon("sun", 18) }}<span>Light mode</span></button>
-      <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="token" value="{{ token }}"><button class="quiet">{{ ui.icon("out", 18) }}<span>Log out</span></button></form>
-    </div>
+    {% if role == "supervisor" %}<nav class="foot" aria-label="Administration"><a href="{{ url_for('admin') }}" data-name="Administration"{% if here == "admin" %} aria-current="page"{% endif %}>{{ ui.icon("admin") }}<span>Administration</span></a></nav>{% endif %}
+  <button type="button" class="quiet focus" data-focus title="Hide the menu">{{ ui.icon("focus", 18) }}<span>Focus mode</span></button>
   </aside>
+  <button type="button" class="small plain leave" data-focus>Leave focus mode</button>
+  <div>
+  <div class="top">
+    <button type="button" class="find" data-finder>{{ ui.icon("find", 17) }}Find a case or page<kbd>Ctrl K</kbd></button>
+    <div class="right">
+      <button type="button" class="quiet" data-theme-switch>{{ ui.icon("sun", 18) }}<span class="name">Light mode</span></button>
+      <i class="face" aria-hidden="true">{{ user[0] | upper }}</i><span class="name"><b>{{ user }}</b> <small>{{ role | capitalize }}</small></span>
+      <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="token" value="{{ token }}"><button class="quiet" title="Log out">{{ ui.icon("out", 18) }}<span class="name">Log out</span></button></form>
+    </div>
+  </div>
 {% endif %}
-  <main id="main">{% block content %}{% endblock %}
-    <footer>A match is a lead, not proof. All cases here are made up.</footer>
+  <main id="main">
+    {% for kind, words in get_flashed_messages(with_categories=true) %}<div class="note {{ kind }}" role="{{ 'alert' if kind == 'problem' else 'status' }}">{{ ui.icon("alert" if kind == "problem" else "check") }}<p>{{ words }}</p></div>{% endfor %}
+    {% block content %}{% endblock %}
+    <footer>A similar case is a lead, not proof. All cases here are made up.</footer>
   </main>
+{% if user %}</div>
+  <dialog id="finder" aria-label="Find a case or page"><input type="search" placeholder="Case number, kind of theft or area" aria-label="Find" autocomplete="off"><ul></ul><p></p></dialog>{% endif %}
   <script src="{{ url_for('static', filename='app.js') }}"></script>
+  {% block scripts %}{% endblock %}
 </body>
 </html>
