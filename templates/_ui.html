@@ -21,6 +21,7 @@
 {% macro status(value) %}<span class="status {{ value }}">{{ value | capitalize }}</span>{% endmacro %}
 {% macro tag(kind) %}<span class="tag {{ kind }}">{{ {"fact": "Fact", "unknown": "Not known", "idea": "Suggestion"}[kind] }}</span>{% endmacro %}
 {% macro checked(value) %}<span class="tag {{ {'Verified': 'good', 'Rejected': 'bad', 'Needs more': 'warn'}[value] or 'unknown' }}">{{ value }}</span>{% endmacro %}
+{% macro due(lead) %}<span class="tag {{ "bad" if lead.late else "warn" if lead.soon else "unknown" }}">{% if lead.late %}{{ lead.late }} day{{ "" if lead.late == 1 else "s" }} late{% else %}Due {{ nice_date(lead.due) }}{% endif %}</span>{% endmacro %}
 {% macro when(at) %}{{ nice_date(at[:10]) }}, {{ at[11:16] }}{% endmacro %}
 {% macro hidden(tab, do="") %}<input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="tab" value="{{ tab }}">{% if do %}<input type="hidden" name="do" value="{{ do }}">{% endif %}{% endmacro %}
 {% macro kind_icon(kind, size=20) %}{{ icon({"Camera video": "camera", "Photo": "photo", "Physical item": "box"}[kind] or "file", size) }}{% endmacro %}

@@ -1,0 +1,42 @@
+{# Things to follow up in this case. Each change is a line in the timeline #}
+{% set opened = b.leads | selectattr("open") | list %}{% set ended = b.leads | rejectattr("open") | list %}
+{% macro lead(x) %}<li class="lead" id="lead-{{ x.key }}">
+  <div class="lead-top"><h3>{{ x.task }}</h3><span class="row">{% if x.open %}{% if x.priority == "High" %}<span class="tag warn">High priority</span>{% endif %}<span class="tag{{ ' idea' if x.state == 'In progress' }}">{{ x.state }}</span>{{ ui.due(x) }}{% else %}<span class="tag{{ ' good' if x.result == 'Useful' }}">{{ x.result }}</span>{% endif %}</span></div>
+  <dl class="pairs">
+    <div><dt>Officer</dt><dd>{{ x.officer }}</dd></div>
+    {% if x.open and (x.late or x.moved) %}<div><dt>Due date</dt><dd>{{ nice_date(x.due) }}{% if x.moved %}, changed {{ "once" if x.moved == 1 else x.moved ~ " times" }}{% endif %}</dd></div>{% endif %}
+    {% if x.why %}<div><dt>Why</dt><dd>{{ x.why }}</dd></div>{% endif %}
+    {% if x.source %}<div><dt>Came from</dt><dd>{{ x.source }}</dd></div>{% endif %}
+    {% if x["from"] %}<div><dt>Follows</dt><dd><a href="#lead-{{ x['from'].key }}">{{ x["from"].task }}</a></dd></div>{% endif %}
+    {% if x.note %}<div><dt>{{ "Latest note" if x.open else "What was found" }}</dt><dd>{{ x.note }}</dd></div>{% endif %}
+    {% if x.led_to %}<div><dt>Led to</dt><dd>{% for n in x.led_to %}<a href="#lead-{{ n.key }}">{{ n.task }}</a>{{ "; " if not loop.last }}{% endfor %}</dd></div>{% endif %}
+    {% if not x.open %}<div><dt>Finished</dt><dd>{{ ui.when(x.ended_at) }}</dd></div>{% endif %}
+  </dl>
+  {% if not shut %}<div class="lead-do">
+  {% if x.open and (boss or x.officer == user) %}
+    <details><summary>Finish</summary><form method="post" class="write">{{ ui.hidden("leads", "lead_finish") }}<input type="hidden" name="lead" value="{{ x.key }}"><div><label for="r-{{ x.key }}">Result</label><select id="r-{{ x.key }}" name="result" required><option value="">Choose one</option>{% for r in results %}<option>{{ r }}</option>{% endfor %}</select></div><div><label for="n-{{ x.key }}">What did you find, or why was it not done?</label><textarea id="n-{{ x.key }}" name="text" rows="2" maxlength="1000" required></textarea></div><button class="small">Finish the lead</button></form></details>
+    <details><summary>{{ "Add a note" if x.state == "In progress" else "Start work" }}</summary><form method="post" class="write">{{ ui.hidden("leads", "lead_progress") }}<input type="hidden" name="lead" value="{{ x.key }}"><div><label for="p-{{ x.key }}">Note{% if x.state != "In progress" %} <small>Optional</small>{% endif %}</label><input id="p-{{ x.key }}" name="text" maxlength="1000"{% if x.state == "In progress" %} required{% endif %}></div><button class="small">{{ "Save the note" if x.state == "In progress" else "Mark as in progress" }}</button></form></details>
+    <details><summary>Change due date</summary><form method="post" class="write">{{ ui.hidden("leads", "lead_due") }}<input type="hidden" name="lead" value="{{ x.key }}"><div><label for="d-{{ x.key }}">New due date</label><input id="d-{{ x.key }}" name="due" type="date" min="{{ today }}" required></div><div><label for="w-{{ x.key }}">Why does it change?</label><input id="w-{{ x.key }}" name="text" maxlength="500" required></div><button class="small">Change the date</button></form></details>
+    {% if boss %}<details><summary>Give to someone else</summary><form method="post" class="write">{{ ui.hidden("leads", "lead_assign") }}<input type="hidden" name="lead" value="{{ x.key }}"><div><label for="t-{{ x.key }}">Officer</label><select id="t-{{ x.key }}" name="to">{% for u in users %}<option{{ " selected" if u.name == x.officer }}>{{ u.name }}</option>{% endfor %}</select></div><button class="small">Give the lead</button></form></details>{% endif %}
+  {% elif not x.open %}
+    <a href="{{ url_for('case_file', case_id=case.record_id, tab='leads', after=x.key) }}#add-lead">Add a follow-up</a>
+    {% if boss or x.officer == user %}<details><summary>Open again</summary><form method="post" class="write">{{ ui.hidden("leads", "lead_reopen") }}<input type="hidden" name="lead" value="{{ x.key }}"><div><label for="o-{{ x.key }}">Why?</label><input id="o-{{ x.key }}" name="text" maxlength="500" required></div><button class="small">Open the lead again</button></form></details>{% endif %}
+  {% endif %}</div>{% endif %}
+</li>{% endmacro %}
+<div class="grid wide-left"><div class="stack">
+  <section class="card"><h2>Open leads</h2>{% if opened %}<p>The earliest due date is first.</p><ul class="leads">{% for x in opened %}{{ lead(x) }}{% endfor %}</ul>
+  {% else %}{{ ui.empty("focus", "No open lead", "Add what has to be followed up, or use Make a lead beside an action in the Overview.") }}{% endif %}</section>
+  {% if ended %}<section class="card"><h2>Finished leads</h2><p>The newest is first. A lead that found nothing is kept too.</p><ul class="leads">{% for x in ended %}{{ lead(x) }}{% endfor %}</ul></section>{% endif %}
+</div>
+{% if not shut %}<section class="card" id="add-lead"><h2>{{ "Add a follow-up" if after else "Add a lead" }}</h2>
+  {% if after %}<p>It follows: {{ after.task }}. <a href="{{ open_tab('leads') }}">Add a separate lead</a></p>{% endif %}
+  <form method="post" class="write" style="margin-top:12px">{{ ui.hidden("leads", "lead_add") }}{% if after %}<input type="hidden" name="after" value="{{ after.key }}">{% endif %}
+    <div><label for="l-task">What has to be done?</label><input id="l-task" name="task" maxlength="300" required value="{{ typed.task }}" placeholder="Example: collect video from the medical shop"></div>
+    <div><label for="l-why">Why does it matter? <small>Optional</small></label><input id="l-why" name="why" maxlength="300" value="{{ typed.why }}"></div>
+    <div><label for="l-source">Where did it come from? <small>Optional</small></label><input id="l-source" name="source" maxlength="300" value="{{ typed.source or (after.note[:300] if after) }}"></div>
+    {% if boss %}{% set pick = typed.to or b.officer %}<div><label for="l-to">Officer</label><select id="l-to" name="to">{% for u in users %}<option{{ " selected" if u.name == pick }}>{{ u.name }}</option>{% endfor %}</select></div>{% endif %}
+    <div><label for="l-due">Due date</label><input id="l-due" name="due" type="date" min="{{ today }}" required value="{{ typed.due or usual }}"></div>
+    <div><label for="l-priority">Priority</label><select id="l-priority" name="priority">{% for p in priorities %}<option{{ " selected" if p == (typed.priority or "Normal") }}>{{ p }}</option>{% endfor %}</select></div>
+    <button>{{ ui.icon("plus", 18) }}Add lead</button></form>
+  {% if not boss %}<p class="fine" style="margin-top:10px">The lead is yours. A supervisor can give it to someone else.</p>{% endif %}</section>{% endif %}
+</div>

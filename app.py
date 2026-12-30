@@ -14,7 +14,7 @@ from datetime import date, datetime, timedelta
 
 from flask import Flask, abort, flash, jsonify, redirect, render_template, request, send_file, session, url_for
 
-from parts import ai, clues, connect, explain, fir, grouper, guide, intake, linker, matcher, messy, overview, questions, reader, rules, workflow
+from parts import ai, clues, connect, explain, fir, grouper, guide, intake, leads, linker, matcher, messy, overview, questions, reader, rules, workflow
 from parts.security import Vault
 
 try:
@@ -209,11 +209,12 @@ def home():
     kinds = overview.top(everything, "theft_type", 6)
     history, today = vault.all_events(), date.today().isoformat()
     mine_first = sorted((r for r in active if r[2]["next"]), key=lambda r: (r[2]["officer"] != session["user"], not r[2]["attention"]))
-    done = [{**e, "case": c} for c, lines in history.items() for e in lines if e["at"][:10] == today and e["who"] == session["user"] and e["kind"] in ("action", "answer", "link", "evidence", "evidence_review", "reviewed", "update") and e.get("state") != "Open again"]
+    done = [{**e, "case": c} for c, lines in history.items() for e in lines if e["at"][:10] == today and e["who"] == session["user"] and e["kind"] in ("action", "answer", "link", "evidence", "evidence_review", "reviewed", "update") and e.get("state") != "Open again" or e["at"][:10] == today and e["who"] == session["user"] and e["kind"] == "lead" and e["step"] == "finished"]
+    followed = sorted(((c, x) for c, _, b in active for x in b["leads"] if x["open"] and (session["role"] == "supervisor" or x["officer"] == session["user"])), key=lambda pair: leads.order(pair[1]))
     notes = sorted(({**e, "case": c} for c, lines in history.items() for e in lines if e["kind"] in ("update", "reviewed")), key=lambda e: e["id"], reverse=True)[:4]
     registered = Counter(c["made_at"][:10] for c, _, _ in rows)
     mine = {rules.pretty(k): n for k, n in Counter(c["mo"].get("theft_type") for c, _, _ in rows if c["mo"].get("theft_type")).items()}
-    return render_template("home.html", rows=rows, active=active, attention=[r for r in rows if r[2]["attention"]], pending=sum(b["pending"] for _, _, b in active), alerts=alerts, kinds=[(n, c, mine.get(n, 0), size) for n, c, size in kinds],
+    return render_template("home.html", followed=followed, rows=rows, active=active, attention=[r for r in rows if r[2]["attention"]], pending=sum(b["pending"] for _, _, b in active), alerts=alerts, kinds=[(n, c, mine.get(n, 0), size) for n, c, size in kinds],
                            days=workflow.activity(vault.all_events()), samples=len(CASES), work=mine_first[:5], more_work=max(0, len(mine_first) - 5), done=sorted(done, key=lambda e: e["id"], reverse=True), notes=notes, registered=registered,
                            stages=[(name, sum(b["stage"]["key"] == key or key == "review" and b["stage"]["key"] == "closed" for _, _, b in active)) for key, name in workflow.STAGES[1:5]], greeting="Good morning" if datetime.now().hour < 12 else "Good afternoon" if datetime.now().hour < 17 else "Good evening")
 
@@ -315,8 +316,9 @@ def save_answers(case_id):
 UPDATES = ["New evidence", "Statement", "Camera video", "Laboratory report", "Property found", "Officer note"]
 
 
-TABS = ("overview", "questions", "evidence", "similar", "timeline")
-LOCKED = ("answers", "ai", "action", "link", "review_request", "reviewed", "assign")  # not possible while a case is closed
+TABS = ("overview", "questions", "leads", "evidence", "similar", "timeline")
+LEAD_STEPS = ("lead_add", "lead_progress", "lead_due", "lead_assign", "lead_finish", "lead_reopen")
+LOCKED = ("answers", "ai", "action", "link", "review_request", "reviewed", "assign", *LEAD_STEPS)  # not possible while a case is closed
 
 
 def go(case_id, tab="", **more):
@@ -330,6 +332,7 @@ def change(case, do):
     if do in ("close", "reopen", "reviewed", "assign") and not boss: abort(403)
     if closed and do in LOCKED: return "This case is closed. Reopen it first."
     if do in ("close", "reopen", "reviewed") and not text: return abort_with("Write a reason first.")
+    if do in LEAD_STEPS: return change_lead(case_id, do)
     if do == "close": vault.close_case(who, case_id, text); return "The case is closed. New information can still be added."
     if do == "reopen": vault.reopen_case(who, case_id, text); return "The case is open again with the same number and history."
     if do == "update" and text and form.get("kind") in UPDATES:
@@ -356,6 +359,49 @@ def change(case, do):
     return "Nothing was changed."
 
 
+def change_lead(case_id, do):
+    """Add or change one lead. An officer works on their own leads. Only a supervisor gives a lead to someone else."""
+    form, who, boss = request.form, session["user"], session["role"] == "supervisor"
+    typed = lambda name, most=300: " ".join(form.get(name, "").split())[:most]
+    known, note, due = leads.build(vault.events(case_id)), typed("text", 1000), leads.good_day(form.get("due"))
+    if do in ("lead_add", "lead_due") and not due: return abort_with("Choose a due date from today onwards.")
+    to = typed("to") or who
+    if do in ("lead_add", "lead_assign"):
+        if to != who and not boss or do == "lead_assign" and not boss: abort(403)
+        if to not in [u["name"] for u in vault.users()]: return abort_with("Choose an officer from the list.")
+
+    def write(key, step, about, words, **more): vault.add_event(who, case_id, "lead", words, about=about, lead=key, step=step, **more)
+
+    if do == "lead_add":
+        task, action, after = typed("task"), form.get("action", ""), form.get("after", "")
+        if not task: return abort_with("Write what has to be done.")
+        if form.get("priority") not in leads.PRIORITIES: return abort_with("Choose a priority from the list.")
+        if action and action not in [a[0] for a in explain.ACTIONS] or after and after not in [x["key"] for x in known]: abort(400)
+        if action and any(x["action"] == action for x in known): return "This action is already a lead."
+        write(secrets.token_hex(6), "added", f"Lead added for {to}, due {messy.nice_date(due)}", task, why=typed("why"), source=typed("source"), to=to, due=due, priority=form["priority"], action=action, after=after)
+        return f"The lead was added for {to}."
+    lead = next((x for x in known if x["key"] == form.get("lead")), None)
+    if not lead: abort(404)
+    if lead["officer"] != who and not boss: abort(403)
+    key, task = lead["key"], lead["task"]
+    if do == "lead_reopen":
+        if lead["open"]: return "This lead is already open."
+        if not note: return abort_with("Write why the lead is opened again.")
+        write(key, "reopened", "Lead opened again", f"{task}. {note}", note=note); return "The lead is open again. Check its due date."
+    if not lead["open"]: return "This lead is already finished. Open it again to change it."
+    if do == "lead_progress": write(key, "progress", "Lead in progress", f"{task}. {note}" if note else task, note=note); return "The lead was updated."
+    if do == "lead_due":
+        if not note: return abort_with("Write why the due date changes.")
+        if due == lead["due"]: return "The due date is the same as before."
+        write(key, "due", f"Lead due date changed: {messy.nice_date(lead['due'])} \u2192 {messy.nice_date(due)}", f"{task}. {note}", due=due); return "The due date was changed."
+    if do == "lead_assign":
+        if to == lead["officer"]: return f"The lead is already with {to}."
+        write(key, "assigned", f"Lead given to {to}", task, to=to); return f"The lead was given to {to}."
+    if form.get("result") not in leads.RESULTS or not note: return abort_with("Choose a result and write what you found.")
+    write(key, "finished", f"Lead finished: {form['result'].lower()}", f"{task}. {note}", result=form["result"], note=note)
+    return "The lead is finished. If it points somewhere new, add a follow-up."
+
+
 def abort_with(words):
     """A sentence that is shown as a problem, with the form still open."""
     flash(words, "problem")
@@ -364,7 +410,7 @@ def abort_with(words):
 
 @app.route("/case/<case_id>", methods=["GET", "POST"])
 def case_file(case_id):
-    """Investigation Workspace for one case: a header and five tabs. Each tab shows only its own part."""
+    """Investigation Workspace for one case: a header and six tabs. Each tab shows only its own part."""
     sample = next((c for c in CASES if c["record_id"] == case_id), None)
     if sample: return render_template("sample.html", c=sample, sheet=fir.sheet(sample))
     case, bad = saved(case_id), False
@@ -391,13 +437,17 @@ def case_file(case_id):
         empty = [f for f in NUMBERS if not (now["case"].get(f) or f == "suspect_vehicle" and now["case"].get("partial_vehicle"))]
         more = {"left_out": left_out, "groups": [(g, [q for q in b["asked"] if q["group"] == g]) for g in questions.GROUPS], "core": {f: questions.core(f, now["case"]) for f in b["blanks"]}, "found": found, "empty": empty, "states": questions.STATES,
                 "allowed": reader.ALLOWED, "kinds": rules.BY_TYPE, "today": date.today().isoformat(), "ai_on": ai.chosen()[0] is not None, "why": {k: w for k, _, _, w, _ in intake.MAIN}}
+    elif tab == "leads":
+        more = {"after": next((x for x in b["leads"] if x["key"] == request.values.get("after")), None), "typed": request.form if bad and request.form.get("do") == "lead_add" else {}, "today": date.today().isoformat(),
+                "usual": (date.today() + timedelta(days=7)).isoformat(), "priorities": leads.PRIORITIES, "results": leads.RESULTS}
     elif tab == "similar":
         ids = {j["case"] for j in joined}
         other = next((c for c in others if c["record_id"] == request.args.get("with")), None)
         more = {"weaker": [m for m in now["matches"] if m["score"] >= 30 and m["case"]["record_id"] not in ids], "by_id": {c["record_id"]: c for c in others if c["record_id"] in ids}, "other": other,
                 "side": other and {"details": connect.compare(now["mo"], other["mo"]) + connect.compare_people(now["case"], other), "points": connect.points(now["case"], other), "days": connect.days_apart(now["case"], other), "line": next((j for j in joined if j["case"] == other["record_id"]), None)}}
     elif tab == "overview":
-        more = {"sheet": fir.sheet(now["case"]), "times": fir.timeline(case["fir_contents"]), "allowed": reader.ALLOWED, "kinds": rules.BY_TYPE, "today": date.today().isoformat()}
+        more = {"sheet": fir.sheet(now["case"]), "times": fir.timeline(case["fir_contents"]), "allowed": reader.ALLOWED, "kinds": rules.BY_TYPE, "today": date.today().isoformat(),
+                "lead_due": {True: (date.today() + timedelta(days=2)).isoformat(), False: (date.today() + timedelta(days=7)).isoformat()}}
     return render_template("case.html", tab=tab, now=now, case=case, b=b, events=events, items=items, joined=joined, later=later, updates=UPDATES, kinds_of=EVIDENCE_KINDS, checked=workflow.CHECKED, decisions=workflow.DECISIONS, users=vault.users() if session["role"] == "supervisor" else [],
                            fresh=[e for e in events if before and e["at"] > before and e["who"] != session["user"]] if entered else [], new=request.args.get("new"), **more), 400 if bad else 200
 

@@ -21,7 +21,7 @@ The app adds `FIRST_USER` as a supervisor when it starts, but only while there a
 |---|---|---|
 | Command Centre | What needs work now | |
 | All Cases | Saved cases and sample cases, with filters | Records |
-| Investigation Workspace | Active cases by stage. One case opens with five tabs | Case result, Matches, Next steps, Missing details |
+| Investigation Workspace | Active cases by stage. One case opens with six tabs | Case result, Matches, Next steps, Missing details |
 | Intelligence & Patterns | Case network, crime map, patterns, shared numbers, method map | Groups, Connections, Link graph |
 | Evidence Management | Files and physical items, checks and history | |
 | Reports & Analytics | Charts, case reports (PDF) and the case register (CSV) | Overview |
@@ -47,7 +47,8 @@ Added after the five parts, and shared by the team:
 - `parts/fir.py`: reads a long, formal complaint. What is not said stays "Not stated"
 - `parts/questions.py`: questions that fit this complaint, and why each one is asked
 - `parts/workflow.py`: the stage of a case, pending work, the next step and why a case needs attention
-- `templates/case.html` and `templates/tab_*.html`: one case with its five tabs
+- `parts/leads.py`: things to follow up, each with an officer, a due date and a result. Every change is a history line
+- `templates/case.html` and `templates/tab_*.html`: one case with its six tabs
 - `static/scene.js`: the 3D case network and crime map, with a 2D view
 - `tests/scenarios.json` and `run_scenarios.py`: test complaints and their expected results
 

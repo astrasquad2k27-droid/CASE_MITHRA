@@ -5,7 +5,7 @@ decisions()  what officers decided about possible connections
 Everything comes from saved history lines, so each point can be traced to a person and a time."""
 from datetime import date, datetime
 
-from parts import explain, messy, questions
+from parts import explain, leads, messy, questions
 
 STAGES = [("recorded", "Complaint recorded"), ("details", "Complainant's details"), ("evidence", "Evidence"), ("links", "Similar cases"), ("review", "Supervisor review"), ("closed", "Closed")]
 DECISIONS = {"confirmed": "Confirmed by an officer", "rejected": "Rejected by an officer", "review": "Needs a closer look"}
@@ -49,9 +49,13 @@ def brief(case, result, joined, history, evidence, open_numbers=0):
     told = explain.explain(result, joined)
     done_keys = {e["key"]: e for e in events if e["kind"] == "action"}
     is_done = lambda key: done_keys.get(key, {}).get("state") in ("Done", "Not needed")
+    followed = leads.build(events)
+    opened, late = [x for x in followed if x["open"]], [x for x in followed if x["late"]]
+    in_hand, led = {x["action"] for x in opened if x["action"]}, {x["action"] for x in followed if x["action"] and not x["open"]}  # suggested actions that became leads
     ids = {q["id"] for q in asked}
     actions = [a for a in told["actions"] if AS_QUESTION.get(a["key"]) not in ids and not (a["key"] == "time" and {"time_band", "date"} & set(blanks))]
-    todo, finished = [a for a in actions if not is_done(a["key"])], [e for e in done_keys.values() if e["state"] in ("Done", "Not needed") and not e["key"].startswith("stage_")]
+    left = [a for a in actions if not is_done(a["key"]) and a["key"] not in led]
+    todo, finished = [a for a in left if a["key"] not in in_hand], [e for e in done_keys.values() if e["state"] in ("Done", "Not needed") and not e["key"].startswith("stage_")]
     undecided = [j for j in joined if decided.get(j["case"], {}).get("state") not in ("confirmed", "rejected")]
     unchecked = [e for e in evidence if e["status"] == "Not reviewed"]
     asked_for, reviewed = _newest(events, "review_request"), _newest(events, "reviewed")
@@ -62,7 +66,8 @@ def brief(case, result, joined, history, evidence, open_numbers=0):
     new_info = [e for e in events if e.get("after_closing") and e["id"] > closed_at] if closed else []
     age = days_since(result["mo"].get("date") or case["made_at"])
     fresh = age is None or age <= VIDEO_DAYS
-    soon = [a for a in todo if a["soon"] and fresh]
+    soon = [a for a in left if a["soon"] and fresh]  # also when a lead is open: the video is not collected yet
+    unled = [a for a in soon if a["key"] not in in_hand]
     ready = {"recorded": True, "details": count == 0 or is_done("stage_details"), "evidence": is_done("stage_evidence") or bool(evidence) and not unchecked and not soon,
              "links": not undecided, "review": bool(reviewed) and not waiting_review, "closed": closed}
     say = {"recorded": f"By {case['made_by']}", "details": "Finished" if ready["details"] else f"{count} to ask", "links": f"{len(undecided)} to review" if undecided else f"{len(joined)} reviewed" if joined else "None found",
@@ -75,12 +80,14 @@ def brief(case, result, joined, history, evidence, open_numbers=0):
     strong = [j for j in undecided if j["kind"] in ("exact", "partial")]
     if closed: after = step("Decide if the case should be reopened", f"{len(new_info)} new {'item was' if len(new_info) == 1 else 'items were'} added after it was closed.", "timeline") if new_info else None
     elif waiting_review: after = step("A supervisor should review this case", f"{asked_for['who']} sent it for review.", "timeline")
-    elif soon: after = step(soon[0]["text"], soon[0]["why"], "evidence", key=soon[0]["key"])
+    elif late: after = step(late[0]["task"], f"This lead is with {late[0]['officer']} and is {late[0]['late']} day{'' if late[0]['late'] == 1 else 's'} late.", "leads")
+    elif unled: after = step(unled[0]["text"], unled[0]["why"], "evidence", key=unled[0]["key"])
     elif strong: after = step(f"Review the possible connection with {strong[0]['case']}", strong[0]["proof"] + ". It is not verified.", "similar")
     elif not ready["details"]: after = step(f"Ask the remaining {count} question{'' if count == 1 else 's'}", "Each answer makes the comparison with other cases better.", "questions")
     elif unchecked: after = step(f"Check the evidence \u201c{unchecked[0]['name']}\u201d", "Someone other than the person who added it should check it.", "evidence")
     elif undecided: after = step(f"Review the possible connection with {undecided[0]['case']}", undecided[0]["means"], "similar")
     elif todo: after = step(todo[0]["text"], todo[0]["why"], "overview", key=todo[0]["key"])
+    elif opened: after = step(opened[0]["task"], f"This lead is with {opened[0]['officer']}, due {messy.nice_date(opened[0]['due'])}.", "leads")
     elif not ready["review"]: after = step("Send the case for supervisor review", "The questions, evidence and connections are finished.", "timeline")
     else: after = step("Decide if the case can be closed", "A supervisor has reviewed it.", "timeline")
 
@@ -89,13 +96,14 @@ def brief(case, result, joined, history, evidence, open_numbers=0):
     attention = []
     if new_info: attention.append(("New information after closing", "Decide if it should be reopened"))
     if waiting_review: attention.append(("Waiting for supervisor review", f"Sent by {asked_for['who']}"))
+    if not closed and late: attention.append((f"{len(late)} overdue lead{'' if len(late) == 1 else 's'}", f"{late[0]['task']} ({late[0]['officer']})"))
     if not closed and strong: attention.append(("Shared number to check", f"With {strong[0]['case']}"))
     if not closed and soon and age is not None: attention.append(("Camera video not collected", f"{age} day{'' if age == 1 else 's'} since the incident" if result["mo"].get("date") and age else "Registered recently, the date of theft is not known" if not result["mo"].get("date") else "It happened today"))
     if not closed and quiet is not None and quiet >= QUIET_DAYS: attention.append(("No activity", f"For {quiet} days"))
     assigned = _newest(events, "assigned")
     return {"stages": stages, "stage": next(s for s in stages if s["key"] == first) if not closed else stages[-1], "steps_done": sum(ready[k] for k, _ in STAGES[:5]), "next": after, "todo": todo, "finished": finished, "waiting": count,
             "questions": waiting, "blanks": blanks, "undecided": undecided, "decided": decided, "unchecked": unchecked, "new_info": new_info, "attention": attention, "waiting_review": waiting_review,
-            "pending": 0 if closed else (count > 0 and not ready["details"]) + len(undecided) + len(unchecked) + len(todo) + waiting_review, "last": last, "age": age, "fresh": fresh, "officer": assigned["to"] if assigned else case["made_by"], "told": told, "asked": asked}
+            "pending": 0 if closed else (count > 0 and not ready["details"]) + len(undecided) + len(unchecked) + len(todo) + len(opened) + waiting_review, "leads": followed, "last": last, "age": age, "fresh": fresh, "officer": assigned["to"] if assigned else case["made_by"], "told": told, "asked": asked}
 
 
 def activity(history, days=14):
